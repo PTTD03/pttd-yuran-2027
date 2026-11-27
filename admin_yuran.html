@@ -8,35 +8,30 @@
         :root { --primary: #1E3A8A; --secondary: #D97706; --success: #059669; --danger: #DC2626; --bg: #F3F4F6; }
         * { box-sizing: border-box; }
         body { margin: 0; padding: 15px; background: var(--bg); font-family: system-ui, -apple-system, sans-serif; color: #1F2937; }
-        .container { max-width: 840px; margin: 0 auto; background: #FFFFFF; border-radius: 12px; padding: 24px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .container { max-width: 860px; margin: 0 auto; background: #FFFFFF; border-radius: 12px; padding: 24px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
         .top-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-        .btn-home {
-            display: inline-flex; align-items: center; gap: 6px; background: #EFF6FF; color: var(--primary);
-            border: 1px solid #BFDBFE; padding: 8px 14px; border-radius: 7px; font-size: 13px; font-weight: bold; text-decoration: none;
-        }
-        .btn-home:hover { background: #DBEAFE; }
+        .btn-home { display: inline-flex; align-items: center; gap: 6px; background: #EFF6FF; color: var(--primary); border: 1px solid #BFDBFE; padding: 8px 14px; border-radius: 7px; font-size: 13px; font-weight: bold; text-decoration: none; }
         .header-box { text-align: center; border-bottom: 2px solid #E5E7EB; padding-bottom: 16px; margin-bottom: 20px; }
         .logo-img { width: 100%; max-width: 680px; height: auto; border-radius: 10px; margin: 0 auto 14px auto; display: block; object-fit: contain; }
-        @media (max-width: 600px) {
-            .container { padding: 16px 14px; }
-            .logo-img { max-width: 100%; }
-            h1 { font-size: 20px; }
-        }
+        @media (max-width: 600px) { .container { padding: 16px 14px; } .logo-img { max-width: 100%; } h1 { font-size: 20px; } }
         h1 { color: var(--primary); margin: 0; font-size: 22px; }
         .subtitle { color: #6B7280; font-size: 13.5px; margin: 4px 0 0 0; }
         .pin-box { max-width: 400px; margin: 25px auto; background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 10px; padding: 22px; text-align: center; }
         .pin-box h3 { margin: 0 0 8px 0; color: var(--primary); }
         .pin-input { text-align: center; font-size: 20px; letter-spacing: 6px; font-weight: bold; margin: 12px 0; }
-        .staff-bar {
-            background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 8px; padding: 12px 15px;
-            margin-bottom: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
-        }
-        .staff-badge { background: #1E3A8A; color: #FFFFFF; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: bold; letter-spacing: 0.4px; }
+        .staff-bar { background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 8px; padding: 12px 15px; margin-bottom: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+        .staff-badge { background: #1E3A8A; color: #FFFFFF; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: bold; }
         .btn-small { padding: 7px 12px; border-radius: 6px; border: none; font-size: 12.5px; font-weight: bold; cursor: pointer; text-decoration: none; display: inline-block; }
         .btn-refresh { background: #1E3A8A; color: white; }
         .btn-home-bar { background: #FFFFFF; color: #1E3A8A; border: 1px solid #93C5FD; }
         .btn-logout { background: #E5E7EB; color: #374151; }
-        .section-title { background: #EFF6FF; border-left: 4px solid var(--primary); padding: 8px 12px; font-weight: bold; color: var(--primary); margin: 22px 0 12px 0; border-radius: 0 6px 6px 0; font-size: 15px; }
+
+        /* MODE SWITCHER TABS */
+        .admin-mode-tabs { display: flex; gap: 8px; margin-bottom: 18px; border-bottom: 2px solid #E5E7EB; padding-bottom: 10px; }
+        .mode-tab-btn { flex: 1; padding: 11px 14px; border-radius: 8px; border: 2px solid #CBD5E1; background: #F8FAFC; font-weight: bold; font-size: 13.5px; color: #334155; cursor: pointer; text-align: center; }
+        .mode-tab-btn.active { border-color: var(--primary); background: var(--primary); color: #FFFFFF; }
+
+        .section-title { background: #EFF6FF; border-left: 4px solid var(--primary); padding: 8px 12px; font-weight: bold; color: var(--primary); margin: 20px 0 12px 0; border-radius: 0 6px 6px 0; font-size: 15px; }
         .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
         @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
         .form-group { display: flex; flex-direction: column; }
@@ -44,31 +39,39 @@
         @media (max-width: 600px) { .form-group.full { grid-column: span 1; } }
         label { font-size: 13px; font-weight: 600; margin-bottom: 5px; color: #374151; }
         input, select { padding: 10px 12px; border: 1px solid #D1D5DB; border-radius: 6px; font-size: 15px; width: 100%; outline: none; background: white; }
-        input:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(30,58,138,0.1); }
         .student-profile-card { background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 8px; padding: 14px 16px; margin-top: 14px; font-size: 13.5px; line-height: 1.65; display: none; }
         .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11.5px; font-weight: bold; }
         .badge-lama { background: #D1FAE5; color: #065F46; }
         .badge-baru { background: #FEF3C7; color: #92400E; }
+
         .bill-list-box { border: 1px solid #E5E7EB; border-radius: 8px; overflow: hidden; margin-top: 8px; }
-        .bill-item { display: flex; justify-content: space-between; align-items: center; padding: 11px 14px; border-bottom: 1px solid #E5E7EB; cursor: pointer; transition: background 0.15s; }
+        .bill-item { display: flex; justify-content: space-between; align-items: center; padding: 11px 14px; border-bottom: 1px solid #E5E7EB; cursor: pointer; }
         .bill-item:last-child { border-bottom: none; }
-        .bill-item:hover { background: #F9FAFB; }
         .bill-item.arrears { background: #FEF2F2; }
+        .bill-item.partial-bahan { background: #FFFBEB; }
         .bill-item-left { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; }
         .bill-item-left input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; }
         .bill-amount { font-weight: bold; color: #1E3A8A; font-size: 14px; white-space: nowrap; }
-        .bill-item.arrears .bill-amount { color: #DC2626; }
-        .paid-history-toggle { font-size: 12.5px; color: #059669; font-weight: bold; cursor: pointer; margin-top: 10px; display: inline-block; }
-        .paid-history-box { display: none; background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 8px; padding: 10px 14px; margin-top: 6px; font-size: 12.5px; color: #065F46; line-height: 1.6; }
+
+        /* RECEIPT VOID / HISTORY LIST */
+        .paid-history-toggle { font-size: 13px; color: #059669; font-weight: bold; cursor: pointer; margin-top: 12px; display: inline-block; }
+        .paid-history-box { display: none; background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 8px; padding: 12px; margin-top: 8px; font-size: 12.5px; }
+        .receipt-row-card { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid #E5E7EB; background: #FFFFFF; border-radius: 6px; margin-bottom: 6px; }
+        .receipt-row-card.voided { background: #FEF2F2; color: #991B1B; text-decoration: line-through; }
+        .btn-void { background: #DC2626; color: white; border: none; padding: 5px 10px; border-radius: 5px; font-size: 11.5px; font-weight: bold; cursor: pointer; white-space: nowrap; }
+
+        /* SUBJECT CHECKBOX GRID (ADMIN SUBJECT MODULE) */
+        .subj-checkbox-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 8px; margin-top: 6px; }
+        .subj-cb-label { display: flex; align-items: center; gap: 8px; background: #F8FAFC; border: 1px solid #CBD5E1; padding: 9px 11px; border-radius: 7px; font-size: 13.5px; cursor: pointer; }
+        .subj-cb-label input { width: 17px; height: 17px; }
+
         .payment-calc-box { background: #FFFBEB; border: 2px dashed #F59E0B; border-radius: 10px; padding: 16px; margin-top: 18px; }
         .calc-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 14.5px; }
-        .calc-row:last-child { margin-bottom: 0; }
         .calc-total-val { font-size: 18px; font-weight: bold; color: #1E3A8A; }
         .calc-balance-val { font-size: 16px; font-weight: bold; color: #DC2626; }
         .calc-settled-val { font-size: 15px; font-weight: bold; color: #059669; }
         .proof-box { background: #FAF5FF; border: 1px dashed #A855F7; border-radius: 8px; padding: 14px; margin-top: 14px; }
-        .btn-submit { background: var(--success); color: white; border: none; padding: 14px 20px; font-size: 16px; font-weight: bold; border-radius: 8px; cursor: pointer; width: 100%; margin-top: 22px; }
-        .btn-submit:hover { background: #047857; }
+        .btn-submit { background: var(--success); color: white; border: none; padding: 14px 20px; font-size: 16px; font-weight: bold; border-radius: 8px; cursor: pointer; width: 100%; margin-top: 20px; }
         .btn-submit:disabled { background: #9CA3AF; cursor: not-allowed; }
         .receipt-success-card { display: none; background: #F0FDF4; border: 2px solid #10B981; border-radius: 10px; padding: 22px; text-align: center; }
         .receipt-details-box { background: white; border: 1px solid #D1FAE5; border-radius: 8px; padding: 15px; text-align: left; margin: 15px 0; font-size: 14px; line-height: 1.7; }
@@ -82,19 +85,16 @@
 </head>
 <body>
 <div class="container">
-    <div class="top-nav">
-        <a href="index.html" class="btn-home">← Halaman Utama</a>
-    </div>
-
+    <div class="top-nav"><a href="index.html" class="btn-home">← Halaman Utama</a></div>
     <div class="header-box">
         <img src="https://lh3.googleusercontent.com/d/1WlMIwoIseQSpgEN7-CjLmnIOInagk1o2" class="logo-img" alt="Logo PTTD">
-        <h1>Kaunter Bayaran Yuran PTTD 2027</h1>
-        <p class="subtitle">Sistem Rekod Pembayaran, Penjanaan Resit PDF & Pengurusan Baki</p>
+        <h1>Kaunter Yuran & Pentadbiran PTTD 2027</h1>
+        <p class="subtitle">Rekod Pembayaran, Resit PDF, VOID Resit & Pengurusan Add/Drop Subjek</p>
     </div>
 
     <div id="pinScreen" class="pin-box">
         <h3>🔐 Log Masuk Staf Kaunter</h3>
-        <p style="font-size: 13px; color: #4B5563; margin: 0;">Masukkan 4-digit PIN Peribadi anda untuk akses kaunter & merekod initial secara automatik.</p>
+        <p style="font-size: 13px; color: #4B5563; margin: 0;">Masukkan 4-digit PIN Peribadi anda untuk akses kaunter.</p>
         <input type="password" id="adminPinInput" class="pin-input" inputmode="numeric" maxlength="8" placeholder="••••" onkeyup="if(event.key==='Enter') loginAdmin()">
         <button type="button" id="btnLogin" class="btn-submit" style="margin-top: 8px; background: var(--primary);" onclick="loginAdmin()">Masuk Kaunter</button>
     </div>
@@ -102,7 +102,7 @@
     <div id="mainCounterScreen" style="display: none;">
         <div class="staff-bar">
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                <span style="font-size: 13px; font-weight: bold; color: #1E3A8A;">👤 Staf Bertugas:</span>
+                <span style="font-size: 13px; font-weight: bold; color: #1E3A8A;">👤 Staf:</span>
                 <span id="staffIdentityBadge" class="staff-badge">-</span>
             </div>
             <div style="display: flex; gap: 6px; flex-wrap: wrap;">
@@ -112,96 +112,138 @@
             </div>
         </div>
 
-        <form id="paymentForm" onsubmit="submitPayment(event)">
-            <div class="section-title">1. Carian & Pemilihan Pelajar</div>
+        <!-- TAB MOD ADMIN: KAUNTER BAYARAN vs ADD/DROP SUBJEK -->
+        <div class="admin-mode-tabs">
+            <button type="button" id="tabBtnPay" class="mode-tab-btn active" onclick="switchAdminMode('pay')">🧾 Kaunter Bayaran & Resit</button>
+            <button type="button" id="tabBtnSubj" class="mode-tab-btn" onclick="switchAdminMode('subj')">📚 Kemaskini Subjek (Add/Drop)</button>
+        </div>
+
+        <!-- BAHAGIAN CARIAN PELAJAR (DIKONGSI) -->
+        <div class="section-title">1. Carian & Pemilihan Pelajar</div>
+        <div class="grid">
+            <div class="form-group">
+                <label>Cawangan *</label>
+                <select id="branchFilter" onchange="filterStudentsDropdown()"></select>
+            </div>
+            <div class="form-group">
+                <label>Tahun / Tingkatan *</label>
+                <select id="gradeFilter" onchange="filterStudentsDropdown()">
+                    <option value="">-- Pilih Tahun / Tingkatan --</option>
+                </select>
+            </div>
+            <div class="form-group full">
+                <label>Nama Pelajar * <span id="studentCountBadge" style="font-weight:normal; color:#6B7280;"></span></label>
+                <select id="studentSelect" onchange="onSelectStudent()" required>
+                    <option value="">-- Sila pilih Tahun/Tingkatan dahulu --</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="studentProfileCard" class="student-profile-card"></div>
+
+        <!-- MOD A: BORANG PEMBAYARAN & VOID RESIT -->
+        <form id="paymentForm" onsubmit="submitPayment(event)" style="display: none;">
+            <div class="section-title">2. Pilih Item Yuran Yang Hendak Dibayar</div>
+            <div id="unpaidItemsContainer" class="bill-list-box"></div>
+
+            <div id="paidHistoryToggle" class="paid-history-toggle" onclick="togglePaidHistory()">
+                ▶ Lihat Senarai Resit Pelajar / Batalkan (VOID) Resit Salah
+            </div>
+            <div id="paidHistoryBox" class="paid-history-box"></div>
+
+            <div class="payment-calc-box">
+                <div class="calc-row">
+                    <span><strong>Jumlah Sepatutnya (Item Ditanda):</strong></span>
+                    <span class="calc-total-val" id="expectedAmountDisplay">RM 0.00</span>
+                </div>
+                <div class="calc-row" style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #FDE68A;">
+                    <label for="paidAmountInput" style="margin: 0; font-size: 14px;">
+                        <strong>Jumlah Dibayar Sekarang (RM):</strong><br>
+                        <small style="color: #78350F; font-weight: normal;">Ubah angka jika bayar kurang/separa</small>
+                    </label>
+                    <input type="number" id="paidAmountInput" step="0.01" min="0" style="max-width: 160px; font-weight: bold; font-size: 16px; text-align: right;" oninput="recalculateBalance()">
+                </div>
+                <div class="calc-row" style="margin-top: 10px;">
+                    <span><strong>Baki Kena Dibayar Nanti:</strong></span>
+                    <span id="balanceAmountDisplay" class="calc-settled-val">RM 0.00 (Tiada Baki)</span>
+                </div>
+            </div>
+
+            <div class="section-title">3. Tarikh Bayaran, Mod & Bukti Resit</div>
             <div class="grid">
                 <div class="form-group">
-                    <label>Cawangan *</label>
-                    <select id="branchFilter" onchange="filterStudentsDropdown()"></select>
+                    <label for="paymentDateInput">Tarikh Bayaran Sebenar (Boleh Ubah) *</label>
+                    <input type="date" id="paymentDateInput" required>
                 </div>
                 <div class="form-group">
-                    <label>Tahun / Tingkatan *</label>
-                    <select id="gradeFilter" onchange="filterStudentsDropdown()">
-                        <option value="">-- Pilih Tahun / Tingkatan --</option>
+                    <label>Mod Pembayaran *</label>
+                    <select id="paymentMode" onchange="onPaymentModeChange()" required>
+                        <option value="Tunai (Cash)">Tunai (Cash)</option>
+                        <option value="QR Pay">QR Pay (DuitNow / TNG)</option>
+                        <option value="Online Transfer">Online Transfer (Bank)</option>
                     </select>
                 </div>
-                <div class="form-group full">
-                    <label>Nama Pelajar * <span id="studentCountBadge" style="font-weight:normal; color:#6B7280;"></span></label>
-                    <select id="studentSelect" onchange="onSelectStudent()" required>
-                        <option value="">-- Sila pilih Tahun/Tingkatan dahulu --</option>
-                    </select>
+                <div class="form-group full" id="referenceGroup" style="display: none;">
+                    <label>No. Reference Transaksi *</label>
+                    <input type="text" id="referenceNoInput" placeholder="Contoh: REF12345678">
                 </div>
             </div>
 
-            <div id="studentProfileCard" class="student-profile-card"></div>
-
-            <div id="paymentDetailsSection" style="display: none;">
-                <div class="section-title">2. Pilih Item Yuran Yang Hendak Dibayar</div>
-                <p style="font-size: 12.5px; color: #4B5563; margin: 0 0 8px 0;">
-                    Tandakan (✓) pada item yuran yang dibayar oleh ibu bapa hari ini:
-                </p>
-
-                <div id="unpaidItemsContainer" class="bill-list-box"></div>
-
-                <div id="paidHistoryToggle" class="paid-history-toggle" onclick="togglePaidHistory()">
-                    ▶ Lihat Rekod Yuran Yang Telah Selesai Dibayar
-                </div>
-                <div id="paidHistoryBox" class="paid-history-box"></div>
-
-                <div class="payment-calc-box">
-                    <div class="calc-row">
-                        <span><strong>Jumlah Sepatutnya (Item Ditanda):</strong></span>
-                        <span class="calc-total-val" id="expectedAmountDisplay">RM 0.00</span>
-                    </div>
-                    <div class="calc-row" style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #FDE68A;">
-                        <label for="paidAmountInput" style="margin: 0; font-size: 14px;">
-                            <strong>Jumlah Dibayar Sekarang (RM):</strong><br>
-                            <small style="color: #78350F; font-weight: normal;">Ubah angka jika bayar kurang/separa</small>
-                        </label>
-                        <input type="number" id="paidAmountInput" step="0.01" min="0" style="max-width: 160px; font-weight: bold; font-size: 16px; text-align: right;" oninput="recalculateBalance()">
-                    </div>
-                    <div class="calc-row" style="margin-top: 10px;">
-                        <span><strong>Baki Kena Dibayar Nanti:</strong></span>
-                        <span id="balanceAmountDisplay" class="calc-settled-val">RM 0.00 (Tiada Baki)</span>
-                    </div>
-                </div>
-
-                <div class="section-title">3. Mod Pembayaran & Bukti Resit</div>
-                <div class="grid">
-                    <div class="form-group">
-                        <label>Mod Pembayaran *</label>
-                        <select id="paymentMode" onchange="onPaymentModeChange()" required>
-                            <option value="Tunai (Cash)">Tunai (Cash)</option>
-                            <option value="QR Pay">QR Pay (DuitNow / TNG)</option>
-                            <option value="Online Transfer">Online Transfer (Bank)</option>
-                        </select>
-                    </div>
-                    <div class="form-group" id="referenceGroup" style="display: none;">
-                        <label>No. Reference Transaksi *</label>
-                        <input type="text" id="referenceNoInput" placeholder="Contoh: REF12345678">
-                    </div>
-                </div>
-
-                <div class="proof-box" id="proofUploadBox">
-                    <label id="proofLabel">Muat Naik Bukti Pembayaran (Pilihan untuk Tunai - Maks 5MB)</label>
-                    <input type="file" id="proofFileInput" accept="image/*,.pdf" onchange="validateProofFile(this)">
-                    <small id="proofHint" style="display:block; margin-top:6px; color:#6B7280; font-size:12px;">
-                        Bagi bayaran Tunai, muat naik gambar tidak diwajibkan. Resit rasmi PDF akan dijana secara automatik.
-                    </small>
-                </div>
-
-                <button type="submit" id="btnGenerateReceipt" class="btn-submit">
-                    🧾 Jana Resit PDF & Simpan Rekod
-                </button>
+            <div class="proof-box">
+                <label id="proofLabel">Muat Naik Bukti Pembayaran (Pilihan untuk Tunai - Maks 5MB)</label>
+                <input type="file" id="proofFileInput" accept="image/*,.pdf" onchange="validateProofFile(this)">
             </div>
+
+            <button type="submit" id="btnGenerateReceipt" class="btn-submit">🧾 Jana Resit PDF & Simpan Rekod</button>
         </form>
 
+        <!-- MOD B: INTERFACE KHAS ADMIN UNTUK ADD / DROP SUBJEK & YURAN BULANAN MANUAL -->
+        <form id="subjectChangeForm" onsubmit="submitSubjectChange(event)" style="display: none;">
+            <div class="section-title" style="background:#FEF3C7; border-color:#D97706; color:#92400E;">
+                2. Rekod Perubahan Subjek (Add / Drop) & Kadar Yuran Bulanan
+            </div>
+
+            <div class="grid">
+                <div class="form-group">
+                    <label for="subjNotifyDateInput">Tarikh Pelajar / Penjaga Maklumkan *</label>
+                    <input type="date" id="subjNotifyDateInput" required>
+                </div>
+                <div class="form-group">
+                    <label for="subjChangeType">Jenis Perubahan *</label>
+                    <select id="subjChangeType" required>
+                        <option value="Tambah Subjek (Add)">Tambah Subjek (Add)</option>
+                        <option value="Gugur Subjek (Drop)">Gugur Subjek (Drop)</option>
+                        <option value="Tukar Subjek / Kadar Yuran">Tukar Subjek / Kadar Yuran</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 14px;">
+                <label>Tandakan Senarai Subjek Aktif Terkini Pelajar:</label>
+                <div id="adminSubjectCheckboxes" class="subj-checkbox-grid"></div>
+            </div>
+
+            <div class="grid" style="margin-top: 14px;">
+                <div class="form-group">
+                    <label for="customMonthlyFeeInput">Kadar Yuran Bulanan Baharu (RM) *</label>
+                    <input type="number" id="customMonthlyFeeInput" step="0.01" min="0" required>
+                    <small style="color:#6B7280; margin-top:4px;">Admin boleh masukkan terus kadar baharu atau kadar prorate mengikut budi bicara.</small>
+                </div>
+                <div class="form-group">
+                    <label for="subjChangeNoteInput">Catatan & Bulan Berkuat Kuasa *</label>
+                    <input type="text" id="subjChangeNoteInput" placeholder="Contoh: Gugur Sains mulai Mac 2027" required>
+                </div>
+            </div>
+
+            <button type="submit" id="btnSaveSubjectChange" class="btn-submit" style="background: #D97706;">
+                💾 Simpan Perubahan Subjek & Kemaskini Yuran
+            </button>
+        </form>
+
+        <!-- SKRIN RESIT BERJAYA -->
         <div id="receiptSuccessScreen" class="receipt-success-card">
             <div style="font-size: 38px; margin-bottom: 6px;">✅</div>
             <h2 style="color: #065F46; margin: 0 0 6px 0;">Pembayaran Berjaya Direkodkan!</h2>
-            <p style="font-size: 13.5px; color: #047857; margin: 0;">
-                Resit rasmi PDF telah disimpan ke dalam folder Google Drive pelajar dan rekod tahun/tingkatan telah dikemaskini.
-            </p>
             <div id="receiptSummaryDetails" class="receipt-details-box"></div>
             <div class="action-btn-group">
                 <a id="btnOpenPdf" href="#" target="_blank" rel="noopener noreferrer" class="btn-action btn-pdf">📄 Buka / Muat Turun Resit Rasmi PDF</a>
@@ -216,11 +258,29 @@
 <script>
 var FEE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwxKWDGDhJFLzv5bnsg76ZqgDaDJ0yvt0W7jIFr_fNLFZ5Vtrb525xySnrowk8lz2c/exec';
 
-var currentPin = '', activeStaffObj = null, allStudentsList = [], gradeOptions = [], selectedStudentObj = null, currentExpectedTotal = 0;
+var currentPin = '', activeStaffObj = null, allStudentsList = [], gradeOptions = [], subjectConfigMap = {}, selectedStudentObj = null, currentExpectedTotal = 0, currentAdminMode = 'pay';
+
+function getTodayIsoDate() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + m + '-' + day;
+}
 
 function safeSetStorage(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
 function safeGetStorage(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
 function safeRemoveStorage(k) { try { sessionStorage.removeItem(k); } catch (e) {} }
+
+function switchAdminMode(mode) {
+    currentAdminMode = mode;
+    document.getElementById('tabBtnPay').className = 'mode-tab-btn' + (mode === 'pay' ? ' active' : '');
+    document.getElementById('tabBtnSubj').className = 'mode-tab-btn' + (mode === 'subj' ? ' active' : '');
+    document.getElementById('receiptSuccessScreen').style.display = 'none';
+    if (selectedStudentObj) {
+        document.getElementById('paymentForm').style.display = (mode === 'pay') ? 'block' : 'none';
+        document.getElementById('subjectChangeForm').style.display = (mode === 'subj') ? 'block' : 'none';
+    }
+}
 
 function loginAdmin(savedPin) {
     var pin = savedPin || document.getElementById('adminPinInput').value.trim();
@@ -235,34 +295,31 @@ function loginAdmin(savedPin) {
     .then(function(data) {
         btn.innerText = 'Masuk Kaunter';
         btn.disabled = false;
-        if (!data.success) {
-            safeRemoveStorage('pttd_admin_pin');
-            alert('❌ ' + (data.message || 'PIN tidak sah.'));
-            return;
-        }
+        if (!data.success) { safeRemoveStorage('pttd_admin_pin'); alert('❌ ' + (data.message || 'PIN tidak sah.')); return; }
+
         currentPin = pin;
         activeStaffObj = data.staff;
         safeSetStorage('pttd_admin_pin', pin);
         allStudentsList = data.students || [];
         gradeOptions = data.grades || [];
+        subjectConfigMap = data.subjectConfig || {};
 
         document.getElementById('staffIdentityBadge').innerText = activeStaffObj.name.toUpperCase() + ' (' + activeStaffObj.initial + ')';
+        document.getElementById('paymentDateInput').value = getTodayIsoDate();
+        document.getElementById('subjNotifyDateInput').value = getTodayIsoDate();
 
         var branchSelect = document.getElementById('branchFilter');
         branchSelect.innerHTML = '';
         (activeStaffObj.branches || []).forEach(function(b) {
-            var opt = document.createElement('option');
-            opt.value = b; opt.textContent = b;
+            var opt = document.createElement('option'); opt.value = b; opt.textContent = b;
             branchSelect.appendChild(opt);
         });
         branchSelect.disabled = (activeStaffObj.branches || []).length <= 1;
-        branchSelect.style.background = branchSelect.disabled ? '#F3F4F6' : '#FFFFFF';
 
         var gradeFilter = document.getElementById('gradeFilter');
         gradeFilter.innerHTML = '<option value="">-- Pilih Tahun / Tingkatan --</option>';
         gradeOptions.forEach(function(g) {
-            var opt = document.createElement('option');
-            opt.value = g; opt.textContent = g;
+            var opt = document.createElement('option'); opt.value = g; opt.textContent = g;
             gradeFilter.appendChild(opt);
         });
 
@@ -270,16 +327,12 @@ function loginAdmin(savedPin) {
         document.getElementById('mainCounterScreen').style.display = 'block';
         filterStudentsDropdown();
     })
-    .catch(function(err) {
-        btn.innerText = 'Masuk Kaunter';
-        btn.disabled = false;
-        alert('Ralat sambungan pelayan: ' + err.message);
-    });
+    .catch(function(err) { btn.innerText = 'Masuk Kaunter'; btn.disabled = false; alert('Ralat pelayan: ' + err.message); });
 }
 
 function logoutAdmin() { safeRemoveStorage('pttd_admin_pin'); location.reload(); }
 
-function reloadStudentsData(showAlert) {
+function reloadStudentsData(showAlert, keepIc) {
     if (!currentPin) return;
     var prevBranch = document.getElementById('branchFilter').value;
     var prevGrade = document.getElementById('gradeFilter').value;
@@ -291,7 +344,11 @@ function reloadStudentsData(showAlert) {
             document.getElementById('branchFilter').value = prevBranch;
             document.getElementById('gradeFilter').value = prevGrade;
             filterStudentsDropdown();
-            if (showAlert) alert('✅ Senarai pelajar dan status yuran telah dikemaskini.');
+            if (keepIc) {
+                document.getElementById('studentSelect').value = keepIc;
+                onSelectStudent();
+            }
+            if (showAlert) alert('✅ Data pelajar dan status yuran telah dikemaskini.');
         }
     });
 }
@@ -303,23 +360,17 @@ function filterStudentsDropdown() {
     var countBadge = document.getElementById('studentCountBadge');
 
     document.getElementById('studentProfileCard').style.display = 'none';
-    document.getElementById('paymentDetailsSection').style.display = 'none';
+    document.getElementById('paymentForm').style.display = 'none';
+    document.getElementById('subjectChangeForm').style.display = 'none';
     selectedStudentObj = null;
 
-    if (!grade) {
-        stuSelect.innerHTML = '<option value="">-- Sila pilih Tahun/Tingkatan dahulu --</option>';
-        countBadge.innerText = '';
-        return;
-    }
+    if (!grade) { stuSelect.innerHTML = '<option value="">-- Sila pilih Tahun/Tingkatan dahulu --</option>'; countBadge.innerText = ''; return; }
 
     var filtered = allStudentsList.filter(function(s) { return s.branchSelect === branch && s.grade2027 === grade; });
     filtered.sort(function(a, b) { return a.studentName.localeCompare(b.studentName); });
     countBadge.innerText = '(' + filtered.length + ' orang pelajar)';
 
-    if (filtered.length === 0) {
-        stuSelect.innerHTML = '<option value="">-- Tiada pelajar berdaftar dalam kelas ini --</option>';
-        return;
-    }
+    if (filtered.length === 0) { stuSelect.innerHTML = '<option value="">-- Tiada pelajar berdaftar --</option>'; return; }
 
     stuSelect.innerHTML = '<option value="">-- Pilih Nama Pelajar --</option>';
     filtered.forEach(function(stu) {
@@ -334,25 +385,31 @@ function filterStudentsDropdown() {
 function onSelectStudent() {
     var ic = document.getElementById('studentSelect').value;
     var profileCard = document.getElementById('studentProfileCard');
-    var paySec = document.getElementById('paymentDetailsSection');
+    if (!ic) {
+        profileCard.style.display = 'none';
+        document.getElementById('paymentForm').style.display = 'none';
+        document.getElementById('subjectChangeForm').style.display = 'none';
+        selectedStudentObj = null;
+        return;
+    }
 
-    if (!ic) { profileCard.style.display = 'none'; paySec.style.display = 'none'; selectedStudentObj = null; return; }
     selectedStudentObj = allStudentsList.find(function(s) { return s.icNumber === ic; });
     if (!selectedStudentObj) return;
 
-    var statusBadge = selectedStudentObj.studentStatus === 'LAMA'
-        ? '<span class="badge badge-lama">PELAJAR LAMA</span>'
-        : '<span class="badge badge-baru">PELAJAR BAHARU</span>';
-
+    var statusBadge = selectedStudentObj.studentStatus === 'LAMA' ? '<span class="badge badge-lama">PELAJAR LAMA</span>' : '<span class="badge badge-baru">PELAJAR BAHARU</span>';
     profileCard.innerHTML = `
         <div style="font-weight:bold; color:#1E3A8A; font-size:15px; margin-bottom:4px;">👤 ${selectedStudentObj.studentName.toUpperCase()} ${statusBadge}</div>
         <div>• <strong>No. MyKad / MyKid:</strong> ${selectedStudentObj.icNumber} | <strong>Format Kelas:</strong> ${selectedStudentObj.classFormat}</div>
         <div>• <strong>Subjek Aktif (${selectedStudentObj.fees.subjects.length}):</strong> ${selectedStudentObj.selectedSubjects}</div>
-        <div>• <strong>Penjaga:</strong> ${selectedStudentObj.guardianName.toUpperCase()} | <strong>No. Tel:</strong> ${selectedStudentObj.fatherPhone || '-'} / ${selectedStudentObj.motherPhone || '-'}</div>
+        <div>• <strong>Kadar Bulanan Semasa:</strong> RM ${selectedStudentObj.fees.monthlyFee.toFixed(2)} | <strong>Penjaga:</strong> ${selectedStudentObj.guardianName.toUpperCase()}</div>
     `;
     profileCard.style.display = 'block';
+    document.getElementById('paymentDateInput').value = getTodayIsoDate();
+    document.getElementById('subjNotifyDateInput').value = getTodayIsoDate();
+
     renderStudentBillItems(selectedStudentObj);
-    paySec.style.display = 'block';
+    renderAdminSubjectEditor(selectedStudentObj);
+    switchAdminMode(currentAdminMode);
 }
 
 function renderStudentBillItems(stu) {
@@ -373,12 +430,11 @@ function renderStudentBillItems(stu) {
         `;
     }
 
-    var paidItems = [];
     stu.billItems.forEach(function(item) {
-        if (item.paid) { paidItems.push(item); }
-        else if (item.amount > 0) {
+        if (!item.paid && item.amount > 0) {
+            var rowCls = item.partialPaid ? 'bill-item partial-bahan' : 'bill-item';
             unpaidHtml += `
-                <label class="bill-item">
+                <label class="${rowCls}">
                     <div class="bill-item-left">
                         <input type="checkbox" class="fee-checkbox" data-key="${item.key}" data-label="${item.label}" data-amount="${item.amount}" onchange="recalculateSelectedItems()">
                         <span>${item.label}</span>
@@ -390,19 +446,115 @@ function renderStudentBillItems(stu) {
     });
 
     container.innerHTML = unpaidHtml || '<div style="padding:15px; text-align:center; color:#059669; font-weight:bold;">✅ Semua yuran bagi sesi ini telah selesai dibayar!</div>';
-    paidBox.innerHTML = paidItems.length === 0 ? 'Belum ada rekod pembayaran direkodkan untuk pelajar ini.' : paidItems.map(function(p) {
-        var rInfo = (p.receiptInfo && p.receiptInfo.length > 0) ? (' — Resit: <strong>' + p.receiptInfo[0].receiptNo + '</strong> (' + p.receiptInfo[0].dateStr.split(' ')[0] + ')') : ' — Dikecualikan (RM 0)';
-        return '✔️ ' + p.label + rInfo;
-    }).join('<br>');
+
+    // Papar senarai resit lengkap berserta butang VOID
+    var receipts = stu.receiptsHistory || [];
+    if (receipts.length === 0) {
+        paidBox.innerHTML = 'Belum ada rekod resit direkodkan untuk pelajar ini.';
+    } else {
+        paidBox.innerHTML = receipts.map(function(r) {
+            if (r.isVoid) {
+                return `<div class="receipt-row-card voided"><div><strong>${r.receiptNo}</strong> (${r.dateStr}) — ${r.itemsStr} [RM ${r.paidAmt.toFixed(2)}]<br><small>${r.statusResit}</small></div></div>`;
+            }
+            return `
+                <div class="receipt-row-card">
+                    <div>
+                        <strong>${r.receiptNo}</strong> (${r.dateStr}) — RM ${r.paidAmt.toFixed(2)} (${r.paymentMode})<br>
+                        <small style="color:#4B5563;">Item: ${r.itemsStr}</small>
+                    </div>
+                    <button type="button" class="btn-void" onclick="voidStudentReceipt('${r.receiptNo}')">🚫 VOID</button>
+                </div>
+            `;
+        }).join('');
+    }
 
     recalculateSelectedItems();
+}
+
+function voidStudentReceipt(receiptNo) {
+    if (!selectedStudentObj) return;
+    var reason = prompt('Sila masukkan sebab pembatalan (VOID) bagi resit ' + receiptNo + ':\n(Contoh: Tersalah pilih item bayaran)');
+    if (reason === null) return;
+    if (!reason.trim()) { alert('Sila nyatakan sebab pembatalan.'); return; }
+
+    fetch(FEE_SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify({
+            action: 'voidReceipt',
+            pin: currentPin,
+            branch: selectedStudentObj.branchSelect,
+            grade2027: selectedStudentObj.grade2027,
+            icNumber: selectedStudentObj.icNumber,
+            receiptNo: receiptNo,
+            reason: reason.trim()
+        })
+    })
+    .then(function(res) { return res.json(); })
+    .then(function(data) {
+        if (!data.success) { alert('❌ ' + data.message); return; }
+        alert('✅ ' + data.message);
+        reloadStudentsData(false, selectedStudentObj.icNumber);
+    })
+    .catch(function(err) { alert('Ralat: ' + err.message); });
+}
+
+function renderAdminSubjectEditor(stu) {
+    var box = document.getElementById('adminSubjectCheckboxes');
+    var branchSubjs = (subjectConfigMap[stu.branchSelect] && subjectConfigMap[stu.branchSelect][stu.grade2027]) || [];
+    var activeArr = stu.activeSubjectsArray || [];
+
+    box.innerHTML = branchSubjs.map(function(subj) {
+        var checked = activeArr.indexOf(subj) > -1 ? 'checked' : '';
+        return `<label class="subj-cb-label"><input type="checkbox" class="admin-subj-cb" value="${subj}" ${checked}><span>${subj}</span></label>`;
+    }).join('');
+
+    document.getElementById('customMonthlyFeeInput').value = stu.fees.monthlyFee.toFixed(2);
+    document.getElementById('subjChangeNoteInput').value = '';
+}
+
+function submitSubjectChange(e) {
+    e.preventDefault();
+    if (!selectedStudentObj) return;
+    var chosenSubjs = Array.from(document.querySelectorAll('.admin-subj-cb:checked')).map(function(cb) { return cb.value; });
+    var customFee = parseFloat(document.getElementById('customMonthlyFeeInput').value);
+    if (isNaN(customFee) || customFee < 0) { alert('Sila masukkan kadar yuran bulanan baharu yang sah.'); return; }
+
+    var btn = document.getElementById('btnSaveSubjectChange');
+    btn.innerText = 'Sedang Menyimpan Perubahan...';
+    btn.disabled = true;
+
+    fetch(FEE_SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify({
+            action: 'updateStudentSubjects',
+            pin: currentPin,
+            branch: selectedStudentObj.branchSelect,
+            grade2027: selectedStudentObj.grade2027,
+            studentName: selectedStudentObj.studentName,
+            icNumber: selectedStudentObj.icNumber,
+            notifyDate: document.getElementById('subjNotifyDateInput').value,
+            changeType: document.getElementById('subjChangeType').value,
+            newSubjects: chosenSubjs,
+            customMonthlyFee: customFee,
+            note: document.getElementById('subjChangeNoteInput').value.trim()
+        })
+    })
+    .then(function(res) { return res.json(); })
+    .then(function(data) {
+        btn.innerText = '💾 Simpan Perubahan Subjek & Kemaskini Yuran';
+        btn.disabled = false;
+        if (!data.success) { alert('❌ ' + data.message); return; }
+        alert('✅ ' + data.message);
+        reloadStudentsData(false, selectedStudentObj.icNumber);
+    })
+    .catch(function(err) { btn.innerText = '💾 Simpan Perubahan Subjek & Kemaskini Yuran'; btn.disabled = false; alert('Ralat: ' + err.message); });
 }
 
 function togglePaidHistory() {
     var box = document.getElementById('paidHistoryBox'), toggle = document.getElementById('paidHistoryToggle');
     var open = box.style.display === 'block';
     box.style.display = open ? 'none' : 'block';
-    toggle.innerText = open ? '▶ Lihat Rekod Yuran Yang Telah Selesai Dibayar' : '▼ Sembunyikan Rekod Yuran Yang Telah Selesai';
+    toggle.innerText = open ? '▶ Lihat Senarai Resit Pelajar / Batalkan (VOID) Resit Salah' : '▼ Sembunyikan Senarai Resit Pelajar';
 }
 
 function recalculateSelectedItems() {
@@ -420,29 +572,20 @@ function recalculateBalance() {
     var balDisplay = document.getElementById('balanceAmountDisplay');
     if (currentExpectedTotal === 0) { balDisplay.className = 'calc-settled-val'; balDisplay.innerText = 'RM 0.00'; }
     else if (balance > 0.009) { balDisplay.className = 'calc-balance-val'; balDisplay.innerText = 'RM ' + balance.toFixed(2) + ' (Akan direkod sebagai Baki)'; }
-    else if (balance < -0.009) { balDisplay.className = 'calc-balance-val'; balDisplay.innerText = 'Terlebih bayar RM ' + Math.abs(balance).toFixed(2) + ' (Sila semak angka)'; }
+    else if (balance < -0.009) { balDisplay.className = 'calc-balance-val'; balDisplay.innerText = 'Terlebih bayar RM ' + Math.abs(balance).toFixed(2); }
     else { balDisplay.className = 'calc-settled-val'; balDisplay.innerText = 'RM 0.00 (Bayaran Penuh)'; }
 }
 
 function onPaymentModeChange() {
     var mode = document.getElementById('paymentMode').value;
     var refGroup = document.getElementById('referenceGroup'), refInput = document.getElementById('referenceNoInput');
-    var proofLabel = document.getElementById('proofLabel'), proofHint = document.getElementById('proofHint');
-    if (mode === 'Tunai (Cash)') {
-        refGroup.style.display = 'none'; refInput.required = false; refInput.value = '';
-        proofLabel.innerText = 'Muat Naik Bukti Pembayaran (Pilihan untuk Tunai - Maks 5MB)';
-        proofHint.innerText = 'Bagi bayaran Tunai, muat naik gambar tidak diwajibkan. Resit rasmi PDF akan dijana secara automatik.';
-    } else {
-        refGroup.style.display = 'flex'; refInput.required = true;
-        proofLabel.innerText = 'Muat Naik Resit / Bukti ' + mode + ' (Disyorkan - Maks 5MB)';
-        proofHint.innerText = 'Fail bukti akan disimpan terus ke dalam folder Google Drive peribadi pelajar.';
-    }
+    if (mode === 'Tunai (Cash)') { refGroup.style.display = 'none'; refInput.required = false; refInput.value = ''; }
+    else { refGroup.style.display = 'flex'; refInput.required = true; }
 }
 
 function validateProofFile(inputEl) {
     if (inputEl.files && inputEl.files[0] && (inputEl.files[0].size / (1024 * 1024)) > 5) {
-        alert('Saiz fail melebihi 5MB. Sila pilih fail yang lebih kecil.');
-        inputEl.value = '';
+        alert('Saiz fail melebihi 5MB.'); inputEl.value = '';
     }
 }
 
@@ -458,16 +601,15 @@ function readProofAsBase64(fileInput) {
 
 async function submitPayment(e) {
     e.preventDefault();
-    if (!selectedStudentObj) { alert('Sila pilih pelajar terlebih dahulu.'); return; }
+    if (!selectedStudentObj) return;
     var checkedBoxes = Array.from(document.querySelectorAll('.fee-checkbox:checked'));
-    if (checkedBoxes.length === 0) { alert('Sila tandakan sekurang-kurangnya SATU item yuran yang hendak dibayar.'); return; }
+    if (checkedBoxes.length === 0) { alert('Sila tandakan sekurang-kurangnya SATU item yuran.'); return; }
     var paidAmt = parseFloat(document.getElementById('paidAmountInput').value);
-    if (isNaN(paidAmt) || paidAmt <= 0) { alert('Sila masukkan Jumlah Dibayar yang sah.'); return; }
-    if (paidAmt > currentExpectedTotal + 0.01) { alert('Jumlah Dibayar melebihi Jumlah Sepatutnya.'); return; }
+    if (isNaN(paidAmt) || paidAmt <= 0 || paidAmt > currentExpectedTotal + 0.01) { alert('Sila semak Jumlah Dibayar.'); return; }
 
     var mode = document.getElementById('paymentMode').value;
     var refNo = document.getElementById('referenceNoInput').value.trim();
-    if (mode !== 'Tunai (Cash)' && !refNo) { alert('Sila masukkan No. Reference transaksi.'); document.getElementById('referenceNoInput').focus(); return; }
+    if (mode !== 'Tunai (Cash)' && !refNo) { alert('Sila masukkan No. Reference transaksi.'); return; }
 
     var btn = document.getElementById('btnGenerateReceipt');
     btn.innerText = 'Sedang Menyimpan Rekod & Menjana Resit PDF...';
@@ -485,6 +627,7 @@ async function submitPayment(e) {
             studentName: selectedStudentObj.studentName, icNumber: selectedStudentObj.icNumber, guardianName: selectedStudentObj.guardianName,
             selectedSubjects: selectedStudentObj.selectedSubjects, selectedItemKeys: selectedKeys, itemsSummary: itemsSummaryLines,
             expectedAmount: currentExpectedTotal, paidAmount: paidAmt, balanceAmount: balanceAmt,
+            paymentDate: document.getElementById('paymentDateInput').value,
             paymentMode: mode, referenceNo: mode === 'Tunai (Cash)' ? 'TUNAI KAUNTER' : refNo, proofFile: proofFileObj
         })
     })
@@ -492,7 +635,7 @@ async function submitPayment(e) {
     .then(function(resData) {
         btn.innerText = '🧾 Jana Resit PDF & Simpan Rekod';
         btn.disabled = false;
-        if (!resData.success) { alert('❌ Ralat: ' + (resData.message || 'Ralat pelayan.')); return; }
+        if (!resData.success) { alert('❌ Ralat: ' + resData.message); return; }
 
         document.getElementById('paymentForm').style.display = 'none';
         document.getElementById('receiptSuccessScreen').style.display = 'block';
@@ -500,7 +643,7 @@ async function submitPayment(e) {
         var balText = balanceAmt > 0 ? '<span style="color:#DC2626; font-weight:bold;">RM ' + balanceAmt.toFixed(2) + '</span>' : '<span style="color:#059669; font-weight:bold;">RM 0.00 (Selesai)</span>';
         document.getElementById('receiptSummaryDetails').innerHTML = `
             <div><strong>No. Resit Rasmi:</strong> ${resData.receiptNo}</div>
-            <div><strong>Tarikh & Masa:</strong> ${resData.timestampStr}</div>
+            <div><strong>Tarikh Bayaran:</strong> ${resData.paymentDateStr}</div>
             <div><strong>Nama Pelajar:</strong> ${selectedStudentObj.studentName.toUpperCase()} (${selectedStudentObj.grade2027} - ${selectedStudentObj.branchSelect})</div>
             <div><strong>Butiran Bayaran:</strong><br><span style="white-space:pre-line; font-size:13px;">${itemsSummaryLines}</span></div>
             <div style="margin-top:6px;"><strong>Jumlah Dibayar:</strong> RM ${paidAmt.toFixed(2)} (${mode})</div>
@@ -517,7 +660,7 @@ async function submitPayment(e) {
 
         var waText = "Assalamualaikum / Salam Sejahtera Tuan/Puan *" + selectedStudentObj.guardianName.toUpperCase() + "*,\n\n" +
                      "Terima kasih atas pembayaran yuran *Pusat Tuisyen Teraju Didik (" + selectedStudentObj.branchSelect + ")*.\n\n" +
-                     "*No. Resit:* " + resData.receiptNo + "\n*Nama Pelajar:* " + selectedStudentObj.studentName.toUpperCase() + " (" + selectedStudentObj.grade2027 + ")\n" +
+                     "*No. Resit:* " + resData.receiptNo + "\n*Tarikh Bayaran:* " + resData.paymentDateStr + "\n*Nama Pelajar:* " + selectedStudentObj.studentName.toUpperCase() + " (" + selectedStudentObj.grade2027 + ")\n" +
                      "*Butiran:*\n" + itemsSummaryLines + "\n\n*Jumlah Dibayar:* RM " + paidAmt.toFixed(2) + " (" + mode + ")\n*Baki Tertunggak:* RM " + balanceAmt.toFixed(2) + "\n\n" +
                      "📄 *Muat Turun Resit Rasmi PDF:*\n" + resData.pdfUrl + "\n\nTerima kasih.";
 
@@ -531,8 +674,8 @@ async function submitPayment(e) {
 
 function resetForNextPayment() {
     document.getElementById('receiptSuccessScreen').style.display = 'none';
-    document.getElementById('paymentForm').style.display = 'block';
     document.getElementById('paymentForm').reset();
+    document.getElementById('paymentDateInput').value = getTodayIsoDate();
     onPaymentModeChange();
     reloadStudentsData(false);
 }
