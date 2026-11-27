@@ -8,20 +8,12 @@
         :root { --primary: #1E3A8A; --secondary: #D97706; --success: #059669; --danger: #DC2626; --bg: #F3F4F6; }
         * { box-sizing: border-box; }
         body { margin: 0; padding: 15px; background: var(--bg); font-family: system-ui, -apple-system, sans-serif; color: #1F2937; }
-        .container { max-width: 880px; margin: 0 auto; background: #FFFFFF; border-radius: 12px; padding: 24px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .container { max-width: 900px; margin: 0 auto; background: #FFFFFF; border-radius: 12px; padding: 24px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
         .top-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-        .btn-home {
-            display: inline-flex; align-items: center; gap: 6px; background: #EFF6FF; color: var(--primary);
-            border: 1px solid #BFDBFE; padding: 8px 14px; border-radius: 7px; font-size: 13px; font-weight: bold; text-decoration: none;
-        }
-        .btn-home:hover { background: #DBEAFE; }
+        .btn-home { display: inline-flex; align-items: center; gap: 6px; background: #EFF6FF; color: var(--primary); border: 1px solid #BFDBFE; padding: 8px 14px; border-radius: 7px; font-size: 13px; font-weight: bold; text-decoration: none; }
         .header-box { text-align: center; border-bottom: 2px solid #E5E7EB; padding-bottom: 16px; margin-bottom: 20px; }
         .logo-img { width: 100%; max-width: 680px; height: auto; border-radius: 10px; margin: 0 auto 14px auto; display: block; object-fit: contain; }
-        @media (max-width: 600px) {
-            .container { padding: 16px 14px; }
-            .logo-img { max-width: 100%; }
-            h1 { font-size: 20px; }
-        }
+        @media (max-width: 600px) { .container { padding: 16px 14px; } .logo-img { max-width: 100%; } h1 { font-size: 20px; } }
         h1 { color: var(--primary); margin: 0; font-size: 22px; }
         .subtitle { color: #6B7280; font-size: 13.5px; margin: 4px 0 0 0; }
         .verify-card { max-width: 460px; margin: 20px auto; background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 10px; padding: 22px; }
@@ -30,19 +22,11 @@
         .form-group { display: flex; flex-direction: column; margin-bottom: 14px; }
         label { font-size: 13px; font-weight: 600; margin-bottom: 5px; color: #374151; }
         input { padding: 11px 12px; border: 1px solid #D1D5DB; border-radius: 6px; font-size: 16px; width: 100%; outline: none; }
-        input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(30,58,138,0.1); }
-        .btn-check {
-            background: var(--primary); color: white; border: none; padding: 13px 20px;
-            font-size: 15.5px; font-weight: bold; border-radius: 8px; cursor: pointer; width: 100%; margin-top: 6px;
-        }
-        .btn-check:hover { background: #1E40AF; }
+        .btn-check { background: var(--primary); color: white; border: none; padding: 13px 20px; font-size: 15.5px; font-weight: bold; border-radius: 8px; cursor: pointer; width: 100%; margin-top: 6px; }
         .btn-check:disabled { background: #9CA3AF; cursor: not-allowed; }
         .privacy-note { margin-top: 14px; font-size: 12px; color: #6B7280; text-align: center; line-height: 1.5; }
         #portalResultSection { display: none; }
-        .guardian-banner {
-            background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 8px; padding: 12px 15px;
-            margin-bottom: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
-        }
+        .guardian-banner { background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 8px; padding: 12px 15px; margin-bottom: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
         .banner-actions { display: flex; flex-wrap: wrap; gap: 8px; }
         .btn-exit { background: #E5E7EB; color: #374151; border: none; padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: bold; cursor: pointer; }
         .btn-home-solid { background: var(--primary); color: #FFFFFF; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: bold; }
@@ -53,27 +37,22 @@
         .arrears-alert { background: #FEF2F2; border: 1px solid #FCA5A5; color: #991B1B; padding: 10px 14px; border-radius: 7px; margin-top: 10px; font-weight: bold; font-size: 13.5px; }
         .settled-alert { background: #ECFDF5; border: 1px solid #6EE7B7; color: #065F46; padding: 10px 14px; border-radius: 7px; margin-top: 10px; font-weight: bold; font-size: 13.5px; }
         .table-wrapper { overflow-x: auto; border: 1px solid #E5E7EB; border-radius: 8px; }
-        table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 650px; }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 720px; }
         th { background: #1E3A8A; color: white; padding: 11px 10px; text-align: left; font-weight: 600; }
         td { padding: 10px; border-bottom: 1px solid #E5E7EB; vertical-align: middle; }
-        tr:last-child td { border-bottom: none; }
         tr:nth-child(even) { background: #F9FAFB; }
         .status-pill { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11.5px; font-weight: bold; white-space: nowrap; }
         .status-paid { background: #D1FAE5; color: #065F46; }
         .status-partial { background: #FEF3C7; color: #92400E; }
         .status-unpaid { background: #F3F4F6; color: #6B7280; }
         .btn-download-pdf { display: inline-block; background: #059669; color: white; text-decoration: none; padding: 5px 10px; border-radius: 5px; font-size: 12px; font-weight: bold; white-space: nowrap; }
-        .btn-download-pdf:hover { background: #047857; }
         .footer-wa-box { margin-top: 22px; background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 8px; padding: 14px 16px; text-align: center; font-size: 13.5px; }
         .btn-wa-office { display: inline-block; margin-top: 10px; background: #16A34A; color: white; text-decoration: none; padding: 10px 18px; border-radius: 7px; font-weight: bold; font-size: 14px; }
     </style>
 </head>
 <body>
 <div class="container">
-    <div class="top-nav">
-        <a href="index.html" class="btn-home">← Halaman Utama</a>
-    </div>
-
+    <div class="top-nav"><a href="index.html" class="btn-home">← Halaman Utama</a></div>
     <div class="header-box">
         <img src="https://lh3.googleusercontent.com/d/1WlMIwoIseQSpgEN7-CjLmnIOInagk1o2" class="logo-img" alt="Logo PTTD">
         <h1>Portal Semakan Yuran PTTD 2027</h1>
@@ -82,10 +61,7 @@
 
     <div id="verifySection" class="verify-card">
         <h3>🔒 Semakan Rekod Yuran Pelajar</h3>
-        <p class="verify-desc">
-            Sila masukkan <strong>No. MyKad / MyKid anak</strong> dan <strong>No. Telefon Ibu/Bapa</strong> yang didaftarkan bagi tujuan pengesahan privasi.
-        </p>
-
+        <p class="verify-desc">Sila masukkan <strong>No. MyKad / MyKid anak</strong> dan <strong>No. Telefon Ibu/Bapa</strong> yang didaftarkan bagi tujuan pengesahan privasi.</p>
         <form onsubmit="checkParentRecords(event)">
             <div class="form-group">
                 <label for="inputChildIC">No. MyKad / MyKid Pelajar (12 Digit) *</label>
@@ -97,10 +73,7 @@
             </div>
             <button type="submit" id="btnCheckRecord" class="btn-check">Semak Rekod & Resit Yuran</button>
         </form>
-
-        <div class="privacy-note">
-            🛡️ Maklumat yuran dan resit rasmi hanya boleh diakses menggunakan gabungan No. MyKad/MyKid pelajar dan nombor telefon penjaga yang sah.
-        </div>
+        <div class="privacy-note">🛡️ Maklumat yuran dan resit rasmi hanya boleh diakses menggunakan gabungan No. MyKad/MyKid pelajar dan nombor telefon penjaga yang sah.</div>
     </div>
 
     <div id="portalResultSection">
@@ -125,7 +98,7 @@
                         <th>Item Bayaran</th>
                         <th>Kadar (RM)</th>
                         <th>Status</th>
-                        <th>Tarikh Bayar</th>
+                        <th>Hari & Tarikh Bayar</th>
                         <th>No. Resit</th>
                         <th>Mod Bayaran</th>
                         <th>Resit Rasmi</th>
@@ -137,9 +110,7 @@
 
         <div class="footer-wa-box">
             <div>Ada pertanyaan mengenai yuran, baki tertunggak, atau ingin menghantar bukti bayaran?</div>
-            <a id="officeWaLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-wa-office">
-                💬 Hubungi WhatsApp Pejabat PTTD
-            </a>
+            <a id="officeWaLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-wa-office">💬 Hubungi WhatsApp Pejabat PTTD</a>
         </div>
     </div>
 </div>
@@ -153,20 +124,14 @@ function checkParentRecords(e) {
     e.preventDefault();
     var ic = document.getElementById('inputChildIC').value.trim();
     var phone = document.getElementById('inputGuardianPhone').value.trim();
-    if (ic.length < 6 || phone.length < 9) {
-        alert('Sila masukkan No. MyKad/MyKid pelajar dan No. Telefon penjaga yang sah.');
-        return;
-    }
+    if (ic.length < 6 || phone.length < 9) { alert('Sila masukkan No. MyKad/MyKid pelajar dan No. Telefon penjaga yang sah.'); return; }
 
     var localCacheKey = 'pttd_parent_' + ic + '_' + phone;
     try {
         var cachedRaw = sessionStorage.getItem(localCacheKey);
         if (cachedRaw) {
             var cachedObj = JSON.parse(cachedRaw);
-            if (Date.now() - cachedObj.savedAt < 180000) {
-                displayParentPortalData(cachedObj.payload, ic);
-                return;
-            }
+            if (Date.now() - cachedObj.savedAt < 180000) { displayParentPortalData(cachedObj.payload, ic); return; }
         }
     } catch (errCache) {}
 
@@ -179,18 +144,11 @@ function checkParentRecords(e) {
     .then(function(data) {
         btn.innerText = 'Semak Rekod & Resit Yuran';
         btn.disabled = false;
-        if (!data.success) {
-            alert('⚠️ ' + (data.message || 'Rekod tidak ditemui.'));
-            return;
-        }
+        if (!data.success) { alert('⚠️ ' + (data.message || 'Rekod tidak ditemui.')); return; }
         try { sessionStorage.setItem(localCacheKey, JSON.stringify({ savedAt: Date.now(), payload: data })); } catch (eSave) {}
         displayParentPortalData(data, ic);
     })
-    .catch(function(err) {
-        btn.innerText = 'Semak Rekod & Resit Yuran';
-        btn.disabled = false;
-        alert('Ralat sambungan pelayan: ' + err.message);
-    });
+    .catch(function(err) { btn.innerText = 'Semak Rekod & Resit Yuran'; btn.disabled = false; alert('Ralat sambungan pelayan: ' + err.message); });
 }
 
 function displayParentPortalData(data, targetIc) {
@@ -231,9 +189,7 @@ function renderStudentLedger(index) {
         : `<div class="settled-alert">✅ Tiada baki tertunggak direkodkan setakat ini.</div>`;
 
     document.getElementById('activeStudentInfo').innerHTML = `
-        <div style="font-size: 16px; font-weight: bold; color: #1E3A8A; margin-bottom: 4px;">
-            👤 ${stu.studentName.toUpperCase()}
-        </div>
+        <div style="font-size: 16px; font-weight: bold; color: #1E3A8A; margin-bottom: 4px;">👤 ${stu.studentName.toUpperCase()}</div>
         <div>• <strong>No. MyKad / MyKid:</strong> ${stu.icNumber} | <strong>Status:</strong> ${stu.studentStatus}</div>
         <div>• <strong>Cawangan:</strong> ${stu.branchSelect} | <strong>Tahun / Tingkatan:</strong> ${stu.grade2027} (${stu.classFormat})</div>
         <div>• <strong>Subjek Aktif (${stu.fees.subjects.length}):</strong> ${stu.selectedSubjects}</div>
@@ -247,29 +203,37 @@ function renderStudentLedger(index) {
     stu.billItems.forEach(function(item) {
         var tr = document.createElement('tr');
         var statusHtml = '', dateHtml = '-', receiptHtml = '-', modeHtml = '-', downloadHtml = '-';
+        var displayRate = Number(item.fullAmount !== undefined ? item.fullAmount : item.amount);
 
         if (item.key === 'Pendaftaran' && stu.fees.regFee === 0) {
             statusHtml = '<span class="status-pill status-paid">Dikecualikan (Lama)</span>';
+        } else if (item.partialPaid) {
+            statusHtml = '<span class="status-pill status-partial">Berbaki (RM ' + item.amount.toFixed(2) + ')</span>';
+            if (item.receiptInfo && item.receiptInfo.length > 0) {
+                var lat = item.receiptInfo[item.receiptInfo.length - 1];
+                dateHtml = lat.dateStr;
+                receiptHtml = '<strong>' + lat.receiptNo + '</strong>';
+                modeHtml = lat.paymentMode;
+                if (lat.pdfUrl) downloadHtml = '<a href="' + lat.pdfUrl + '" target="_blank" rel="noopener noreferrer" class="btn-download-pdf">📄 Muat Turun PDF</a>';
+            }
         } else if (item.paid && item.receiptInfo && item.receiptInfo.length > 0) {
             var latest = item.receiptInfo[item.receiptInfo.length - 1];
             statusHtml = (latest.balanceAmt > 0)
                 ? '<span class="status-pill status-partial">Berbaki (RM ' + latest.balanceAmt.toFixed(2) + ')</span>'
                 : '<span class="status-pill status-paid">Selesai</span>';
-            dateHtml = latest.dateStr.split(' ')[0];
+            dateHtml = latest.dateStr;
             receiptHtml = '<strong>' + latest.receiptNo + '</strong>';
             modeHtml = latest.paymentMode;
-            if (latest.pdfUrl) {
-                downloadHtml = '<a href="' + latest.pdfUrl + '" target="_blank" rel="noopener noreferrer" class="btn-download-pdf">📄 Muat Turun PDF</a>';
-            }
+            if (latest.pdfUrl) downloadHtml = '<a href="' + latest.pdfUrl + '" target="_blank" rel="noopener noreferrer" class="btn-download-pdf">📄 Muat Turun PDF</a>';
         } else {
             statusHtml = '<span class="status-pill status-unpaid">Belum Bayar</span>';
         }
 
         tr.innerHTML = `
             <td><strong>${item.label}</strong></td>
-            <td>RM ${item.amount.toFixed(2)}</td>
+            <td>RM ${displayRate.toFixed(2)}</td>
             <td>${statusHtml}</td>
-            <td>${dateHtml}</td>
+            <td style="white-space:nowrap;">${dateHtml}</td>
             <td>${receiptHtml}</td>
             <td>${modeHtml}</td>
             <td>${downloadHtml}</td>
