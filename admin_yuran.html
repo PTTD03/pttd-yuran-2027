@@ -33,7 +33,8 @@
 
         .section-title { background: #EFF6FF; border-left: 4px solid var(--primary); padding: 8px 12px; font-weight: bold; color: var(--primary); margin: 20px 0 12px 0; border-radius: 0 6px 6px 0; font-size: 15px; }
         .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+        @media (max-width: 600px) { .grid, .grid-3 { grid-template-columns: 1fr; } }
         .form-group { display: flex; flex-direction: column; }
         .form-group.full { grid-column: span 2; }
         @media (max-width: 600px) { .form-group.full { grid-column: span 1; } }
@@ -64,6 +65,8 @@
         .subj-checkbox-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 8px; margin-top: 6px; }
         .subj-cb-label { display: flex; align-items: center; gap: 8px; background: #F8FAFC; border: 1px solid #CBD5E1; padding: 9px 11px; border-radius: 7px; font-size: 13.5px; cursor: pointer; }
         .subj-cb-label input { width: 17px; height: 17px; }
+        .manual-fee-panel { background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 8px; padding: 14px; margin-top: 14px; }
+        .manual-fee-panel-title { font-size: 13px; font-weight: bold; color: #92400E; margin-bottom: 10px; }
 
         .payment-calc-box { background: #FFFBEB; border: 2px dashed #F59E0B; border-radius: 10px; padding: 16px; margin-top: 18px; }
         .calc-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 14.5px; }
@@ -197,10 +200,10 @@
             <button type="submit" id="btnGenerateReceipt" class="btn-submit">🧾 Jana Resit PDF & Simpan Rekod</button>
         </form>
 
-        <!-- MOD B: INTERFACE KHAS ADMIN UNTUK ADD / DROP SUBJEK & YURAN BULANAN MANUAL -->
+        <!-- MOD B: INTERFACE KHAS ADMIN UNTUK ADD / DROP SUBJEK & PELARASAN MANUAL SEMUA YURAN -->
         <form id="subjectChangeForm" onsubmit="submitSubjectChange(event)" style="display: none;">
             <div class="section-title" style="background:#FEF3C7; border-color:#D97706; color:#92400E;">
-                2. Rekod Perubahan Subjek (Add / Drop) & Kadar Yuran Bulanan
+                2. Rekod Perubahan Subjek (Add / Drop) & Pelarasan Yuran Manual
             </div>
 
             <div class="grid">
@@ -213,7 +216,7 @@
                     <select id="subjChangeType" required>
                         <option value="Tambah Subjek (Add)">Tambah Subjek (Add)</option>
                         <option value="Gugur Subjek (Drop)">Gugur Subjek (Drop)</option>
-                        <option value="Tukar Subjek / Kadar Yuran">Tukar Subjek / Kadar Yuran</option>
+                        <option value="Tukar Subjek / Pelarasan Yuran">Tukar Subjek / Pelarasan Yuran</option>
                     </select>
                 </div>
             </div>
@@ -223,16 +226,34 @@
                 <div id="adminSubjectCheckboxes" class="subj-checkbox-grid"></div>
             </div>
 
-            <div class="grid" style="margin-top: 14px;">
-                <div class="form-group">
-                    <label for="customMonthlyFeeInput">Kadar Yuran Bulanan Baharu (RM) *</label>
-                    <input type="number" id="customMonthlyFeeInput" step="0.01" min="0" required>
-                    <small style="color:#6B7280; margin-top:4px;">Admin boleh masukkan terus kadar baharu atau kadar prorate mengikut budi bicara.</small>
+            <div class="manual-fee-panel">
+                <div class="manual-fee-panel-title">💰 Pelarasan Kadar Yuran Manual (Boleh Ubah Terus Tanpa Buka Google Sheets):</div>
+                <div class="grid-3">
+                    <div class="form-group">
+                        <label for="customMonthlyFeeInput">Yuran Bulanan (RM) *</label>
+                        <input type="number" id="customMonthlyFeeInput" step="0.01" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customRegFeeInput">Yuran Pendaftaran (RM) *</label>
+                        <input type="number" id="customRegFeeInput" step="0.01" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customMatFeeInput">Yuran Bahan (RM) *</label>
+                        <input type="number" id="customMatFeeInput" step="0.01" min="0" required>
+                    </div>
+                    <div class="form-group" id="dis2026FeeGroup" style="display:none;">
+                        <label for="customDis2026FeeInput" style="color:#92400E;">Yuran Khas Dis 2026 (RM) *</label>
+                        <input type="number" id="customDis2026FeeInput" step="0.01" min="0">
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label for="subjChangeNoteInput">Catatan & Bulan Berkuat Kuasa *</label>
-                    <input type="text" id="subjChangeNoteInput" placeholder="Contoh: Gugur Sains mulai Mac 2027" required>
-                </div>
+                <small style="color:#78350F; display:block; margin-top:6px;">
+                    Nota: Ubah mana-mana angka di atas jika perlu (contoh: kadar khas Disember 2026 bagi Tingkatan 5, pengecualian pendaftaran RM 0, atau kadar prorate).
+                </small>
+            </div>
+
+            <div class="form-group" style="margin-top: 14px;">
+                <label for="subjChangeNoteInput">Catatan & Bulan Berkuat Kuasa *</label>
+                <input type="text" id="subjChangeNoteInput" placeholder="Contoh: Gugur Sains mulai Mac 2027 / Pelarasan yuran Dis 2026" required>
             </div>
 
             <button type="submit" id="btnSaveSubjectChange" class="btn-submit" style="background: #D97706;">
@@ -397,11 +418,15 @@ function onSelectStudent() {
     if (!selectedStudentObj) return;
 
     var statusBadge = selectedStudentObj.studentStatus === 'LAMA' ? '<span class="badge badge-lama">PELAJAR LAMA</span>' : '<span class="badge badge-baru">PELAJAR BAHARU</span>';
+    var disInfo = (selectedStudentObj.grade2027 === 'Form 5' && selectedStudentObj.fees.dis2026Fee !== undefined)
+        ? (' | Dis 2026 RM ' + Number(selectedStudentObj.fees.dis2026Fee).toFixed(2))
+        : '';
     profileCard.innerHTML = `
         <div style="font-weight:bold; color:#1E3A8A; font-size:15px; margin-bottom:4px;">👤 ${selectedStudentObj.studentName.toUpperCase()} ${statusBadge}</div>
         <div>• <strong>No. MyKad / MyKid:</strong> ${selectedStudentObj.icNumber} | <strong>Format Kelas:</strong> ${selectedStudentObj.classFormat}</div>
         <div>• <strong>Subjek Aktif (${selectedStudentObj.fees.subjects.length}):</strong> ${selectedStudentObj.selectedSubjects}</div>
-        <div>• <strong>Kadar Bulanan Semasa:</strong> RM ${selectedStudentObj.fees.monthlyFee.toFixed(2)} | <strong>Penjaga:</strong> ${selectedStudentObj.guardianName.toUpperCase()}</div>
+        <div>• <strong>Kadar Semasa:</strong> Bulanan RM ${selectedStudentObj.fees.monthlyFee.toFixed(2)}${disInfo} | Daftar RM ${selectedStudentObj.fees.regFee.toFixed(2)} | Bahan RM ${selectedStudentObj.fees.matFee.toFixed(2)}</div>
+        <div>• <strong>Penjaga:</strong> ${selectedStudentObj.guardianName.toUpperCase()}</div>
     `;
     profileCard.style.display = 'block';
     document.getElementById('paymentDateInput').value = getTodayIsoDate();
@@ -447,7 +472,6 @@ function renderStudentBillItems(stu) {
 
     container.innerHTML = unpaidHtml || '<div style="padding:15px; text-align:center; color:#059669; font-weight:bold;">✅ Semua yuran bagi sesi ini telah selesai dibayar!</div>';
 
-    // Papar senarai resit lengkap berserta butang VOID
     var receipts = stu.receiptsHistory || [];
     if (receipts.length === 0) {
         paidBox.innerHTML = 'Belum ada rekod resit direkodkan untuk pelajar ini.';
@@ -508,7 +532,22 @@ function renderAdminSubjectEditor(stu) {
         return `<label class="subj-cb-label"><input type="checkbox" class="admin-subj-cb" value="${subj}" ${checked}><span>${subj}</span></label>`;
     }).join('');
 
-    document.getElementById('customMonthlyFeeInput').value = stu.fees.monthlyFee.toFixed(2);
+    document.getElementById('customMonthlyFeeInput').value = Number(stu.fees.monthlyFee || 0).toFixed(2);
+    document.getElementById('customRegFeeInput').value = Number(stu.fees.regFee || 0).toFixed(2);
+    document.getElementById('customMatFeeInput').value = Number(stu.fees.matFee || 0).toFixed(2);
+
+    var disGroup = document.getElementById('dis2026FeeGroup');
+    var disInput = document.getElementById('customDis2026FeeInput');
+    if (stu.grade2027 === 'Form 5') {
+        disGroup.style.display = 'flex';
+        disInput.required = true;
+        var disVal = (stu.fees.dis2026Fee !== undefined && stu.fees.dis2026Fee !== null) ? stu.fees.dis2026Fee : stu.fees.monthlyFee;
+        disInput.value = Number(disVal || 0).toFixed(2);
+    } else {
+        disGroup.style.display = 'none';
+        disInput.required = false;
+        disInput.value = '';
+    }
     document.getElementById('subjChangeNoteInput').value = '';
 }
 
@@ -516,8 +555,21 @@ function submitSubjectChange(e) {
     e.preventDefault();
     if (!selectedStudentObj) return;
     var chosenSubjs = Array.from(document.querySelectorAll('.admin-subj-cb:checked')).map(function(cb) { return cb.value; });
-    var customFee = parseFloat(document.getElementById('customMonthlyFeeInput').value);
-    if (isNaN(customFee) || customFee < 0) { alert('Sila masukkan kadar yuran bulanan baharu yang sah.'); return; }
+    var customMonthly = parseFloat(document.getElementById('customMonthlyFeeInput').value);
+    var customReg = parseFloat(document.getElementById('customRegFeeInput').value);
+    var customMat = parseFloat(document.getElementById('customMatFeeInput').value);
+    var customDis2026 = (selectedStudentObj.grade2027 === 'Form 5')
+        ? parseFloat(document.getElementById('customDis2026FeeInput').value)
+        : null;
+
+    if (isNaN(customMonthly) || customMonthly < 0 || isNaN(customReg) || customReg < 0 || isNaN(customMat) || customMat < 0) {
+        alert('Sila pastikan semua nilai yuran (Bulanan, Pendaftaran, Bahan) diisi dengan nombor yang sah.');
+        return;
+    }
+    if (selectedStudentObj.grade2027 === 'Form 5' && (isNaN(customDis2026) || customDis2026 < 0)) {
+        alert('Sila masukkan nilai Yuran Khas Dis 2026 yang sah.');
+        return;
+    }
 
     var btn = document.getElementById('btnSaveSubjectChange');
     btn.innerText = 'Sedang Menyimpan Perubahan...';
@@ -535,7 +587,10 @@ function submitSubjectChange(e) {
             notifyDate: document.getElementById('subjNotifyDateInput').value,
             changeType: document.getElementById('subjChangeType').value,
             newSubjects: chosenSubjs,
-            customMonthlyFee: customFee,
+            customMonthlyFee: customMonthly,
+            customRegFee: customReg,
+            customMatFee: customMat,
+            customDis2026Fee: customDis2026,
             note: document.getElementById('subjChangeNoteInput').value.trim()
         })
     })
@@ -659,7 +714,7 @@ async function submitPayment(e) {
         if (waPhone.indexOf('0') === 0) waPhone = '6' + waPhone;
 
         var waText = "Assalamualaikum / Salam Sejahtera Tuan/Puan *" + selectedStudentObj.guardianName.toUpperCase() + "*,\n\n" +
-                     "Terima kasih atas pembayaran yuran *Pusat Tuisyen Teraju Didik (" + selectedStudentObj.branchSelect + ")*.\n\n" +
+                     "Terima kasih atas pembayaran yuran *Pusat Tuisyen Teraju Didik (" + selectedStudentObj.branchSelect + ")* .\n\n" +
                      "*No. Resit:* " + resData.receiptNo + "\n*Tarikh Bayaran:* " + resData.paymentDateStr + "\n*Nama Pelajar:* " + selectedStudentObj.studentName.toUpperCase() + " (" + selectedStudentObj.grade2027 + ")\n" +
                      "*Butiran:*\n" + itemsSummaryLines + "\n\n*Jumlah Dibayar:* RM " + paidAmt.toFixed(2) + " (" + mode + ")\n*Baki Tertunggak:* RM " + balanceAmt.toFixed(2) + "\n\n" +
                      "📄 *Muat Turun Resit Rasmi PDF:*\n" + resData.pdfUrl + "\n\nTerima kasih.";
