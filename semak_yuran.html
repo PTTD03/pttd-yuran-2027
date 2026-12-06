@@ -8,7 +8,7 @@
         :root { --primary: #1E3A8A; --secondary: #D97706; --success: #059669; --danger: #DC2626; --bg: #F3F4F6; }
         * { box-sizing: border-box; }
         body { margin: 0; padding: 15px; background: var(--bg); font-family: system-ui, -apple-system, sans-serif; color: #1F2937; }
-        .container { max-width: 1080px; margin: 0 auto; background: #FFFFFF; border-radius: 12px; padding: 24px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .container { max-width: 1180px; margin: 0 auto; background: #FFFFFF; border-radius: 12px; padding: 24px 28px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
         .top-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
         .btn-home { display: inline-flex; align-items: center; gap: 6px; background: #EFF6FF; color: var(--primary); border: 1px solid #BFDBFE; padding: 8px 14px; border-radius: 7px; font-size: 13px; font-weight: bold; text-decoration: none; }
         .header-box { text-align: center; border-bottom: 2px solid #E5E7EB; padding-bottom: 16px; margin-bottom: 20px; }
@@ -36,31 +36,33 @@
         .arrears-alert { background: #FEF2F2; border: 1px solid #FCA5A5; color: #991B1B; padding: 10px 14px; border-radius: 7px; margin-top: 10px; font-weight: bold; font-size: 13.5px; }
         .settled-alert { background: #ECFDF5; border: 1px solid #6EE7B7; color: #065F46; padding: 10px 14px; border-radius: 7px; margin-top: 10px; font-weight: bold; font-size: 13.5px; }
 
-        /* JADUAL SATU BARIS (SINGLE-LINE) & RESPONSIF TELEFON */
+        /* PAPARAN LAPTOP: MUAT PENUH 1 SKRIN TANPA SCROLL */
         .swipe-hint { display: none; font-size: 11.5px; color: #6B7280; text-align: right; margin-bottom: 6px; }
-        .table-wrapper { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid #E5E7EB; border-radius: 8px; }
-        table { width: 100%; border-collapse: collapse; font-size: 13px; }
-        th, td { white-space: nowrap !important; word-break: keep-all !important; vertical-align: middle !important; padding: 10px 13px !important; text-align: left; }
+        .table-wrapper { width: 100%; overflow-x: visible; border: 1px solid #E5E7EB; border-radius: 8px; }
+        table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+        th, td { white-space: nowrap; vertical-align: middle; padding: 10px 10px; text-align: left; }
         th { background: #1E3A8A; color: white; font-weight: 600; }
         td { border-bottom: 1px solid #E5E7EB; }
         tr:nth-child(even) td { background: #F9FAFB; }
         tr:nth-child(odd) td { background: #FFFFFF; }
-        .status-pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: bold; white-space: nowrap !important; }
+        .status-pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: bold; white-space: nowrap; }
         .status-paid { background: #D1FAE5; color: #065F46; }
+        .status-credit { background: #DBEAFE; color: #1E40AF; }
         .status-partial { background: #FEF3C7; color: #92400E; }
         .status-unpaid { background: #F3F4F6; color: #6B7280; }
-        .btn-download-pdf { display: inline-flex; align-items: center; gap: 5px; background: #059669; color: white; text-decoration: none; padding: 5px 11px; border-radius: 5px; font-size: 12px; font-weight: bold; white-space: nowrap !important; }
+        .btn-download-pdf { display: inline-flex; align-items: center; gap: 4px; background: #059669; color: white; text-decoration: none; padding: 5px 10px; border-radius: 5px; font-size: 11.8px; font-weight: bold; white-space: nowrap; }
         .footer-wa-box { margin-top: 22px; background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 8px; padding: 14px 16px; text-align: center; font-size: 13.5px; }
         .btn-wa-office { display: inline-block; margin-top: 10px; background: #16A34A; color: white; text-decoration: none; padding: 10px 18px; border-radius: 7px; font-weight: bold; font-size: 14px; }
 
+        /* PAPARAN TELEFON (<= 768px): AKTIFKAN HORIZONTAL SCROLL & STICKY FIRST COLUMN */
         @media (max-width: 768px) {
             body { padding: 10px; }
             .container { padding: 16px 12px; }
             .logo-img { max-width: 100%; }
             h1 { font-size: 20px; }
             .swipe-hint { display: block; }
-            th, td { padding: 9px 10px !important; font-size: 12.5px !important; }
-            /* Lekatkan lajur pertama (Item Bayaran) di kiri semasa skrol mendatar di telefon */
+            .table-wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+            th, td { padding: 9px 10px; font-size: 12.5px; }
             th:first-child, td:first-child {
                 position: sticky;
                 left: 0;
@@ -229,7 +231,16 @@ function renderStudentLedger(index) {
 
         if (item.key === 'Pendaftaran' && stu.fees.regFee === 0) {
             statusHtml = '<span class="status-pill status-paid">Dikecualikan (Lama)</span>';
-        } else if (item.partialPaid || item.paidSoFar > 0 && !item.paid) {
+        } else if (item.isAdvanceCredit || (item.paidSoFar > 0 && !item.paid && !item.isOverdue)) {
+            statusHtml = '<span class="status-pill status-credit">Kredit RM ' + Number(item.paidSoFar).toFixed(2) + ' (Baki RM ' + item.amount.toFixed(2) + ')</span>';
+            if (item.receiptInfo && item.receiptInfo.length > 0) {
+                var latCr = item.receiptInfo[item.receiptInfo.length - 1];
+                dateHtml = latCr.dateStr;
+                receiptHtml = '<strong>' + latCr.receiptNo + '</strong>';
+                modeHtml = latCr.paymentMode;
+                if (latCr.pdfUrl) downloadHtml = '<a href="' + latCr.pdfUrl + '" target="_blank" rel="noopener noreferrer" class="btn-download-pdf">📄 Muat Turun PDF</a>';
+            }
+        } else if (item.partialPaid || (item.paidSoFar > 0 && !item.paid)) {
             statusHtml = '<span class="status-pill status-partial">Berbaki (RM ' + item.amount.toFixed(2) + ')</span>';
             if (item.receiptInfo && item.receiptInfo.length > 0) {
                 var lat = item.receiptInfo[item.receiptInfo.length - 1];
