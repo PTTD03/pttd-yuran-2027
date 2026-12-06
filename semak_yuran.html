@@ -8,7 +8,7 @@
         :root { --primary: #1E3A8A; --secondary: #D97706; --success: #059669; --danger: #DC2626; --bg: #F3F4F6; }
         * { box-sizing: border-box; }
         body { margin: 0; padding: 15px; background: var(--bg); font-family: system-ui, -apple-system, sans-serif; color: #1F2937; }
-        .container { max-width: 1180px; margin: 0 auto; background: #FFFFFF; border-radius: 12px; padding: 24px 28px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .container { max-width: 1240px; width: 98%; margin: 0 auto; background: #FFFFFF; border-radius: 12px; padding: 22px 24px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
         .top-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
         .btn-home { display: inline-flex; align-items: center; gap: 6px; background: #EFF6FF; color: var(--primary); border: 1px solid #BFDBFE; padding: 8px 14px; border-radius: 7px; font-size: 13px; font-weight: bold; text-decoration: none; }
         .header-box { text-align: center; border-bottom: 2px solid #E5E7EB; padding-bottom: 16px; margin-bottom: 20px; }
@@ -27,8 +27,10 @@
         #portalResultSection { display: none; }
         .guardian-banner { background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 8px; padding: 12px 15px; margin-bottom: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
         .banner-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+        .btn-refresh { background: #059669; color: #FFFFFF; border: none; padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+        .btn-refresh:disabled { background: #6EE7B7; cursor: not-allowed; }
         .btn-exit { background: #E5E7EB; color: #374151; border: none; padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: bold; cursor: pointer; }
-        .btn-home-solid { background: var(--primary); color: #FFFFFF; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: bold; }
+        .btn-home-solid { background: var(--primary); color: #FFFFFF; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: bold; display: inline-flex; align-items: center; }
         .sibling-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
         .sibling-tab { padding: 9px 15px; border-radius: 7px; border: 2px solid #CBD5E1; background: #F8FAFC; font-weight: bold; font-size: 13.5px; color: #334155; cursor: pointer; }
         .sibling-tab.active { border-color: var(--primary); background: var(--primary); color: white; }
@@ -36,28 +38,28 @@
         .arrears-alert { background: #FEF2F2; border: 1px solid #FCA5A5; color: #991B1B; padding: 10px 14px; border-radius: 7px; margin-top: 10px; font-weight: bold; font-size: 13.5px; }
         .settled-alert { background: #ECFDF5; border: 1px solid #6EE7B7; color: #065F46; padding: 10px 14px; border-radius: 7px; margin-top: 10px; font-weight: bold; font-size: 13.5px; }
 
-        /* PAPARAN LAPTOP: MUAT PENUH 1 SKRIN TANPA SCROLL */
+        /* PAPARAN LAPTOP: FIT PENUH 1 SKRIN TANPA SCROLL */
         .swipe-hint { display: none; font-size: 11.5px; color: #6B7280; text-align: right; margin-bottom: 6px; }
-        .table-wrapper { width: 100%; overflow-x: visible; border: 1px solid #E5E7EB; border-radius: 8px; }
-        table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+        .table-wrapper { width: 100%; border: 1px solid #E5E7EB; border-radius: 8px; }
+        table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
         th, td { white-space: nowrap; vertical-align: middle; padding: 10px 10px; text-align: left; }
-        th { background: #1E3A8A; color: white; font-weight: 600; }
+        th { background: #1E3A8A; color: white; font-weight: 600; font-size: 12.2px; }
         td { border-bottom: 1px solid #E5E7EB; }
         tr:nth-child(even) td { background: #F9FAFB; }
         tr:nth-child(odd) td { background: #FFFFFF; }
-        .status-pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: bold; white-space: nowrap; }
+        .status-pill { display: inline-block; padding: 3.5px 10px; border-radius: 999px; font-size: 11.5px; font-weight: bold; white-space: nowrap; }
         .status-paid { background: #D1FAE5; color: #065F46; }
-        .status-credit { background: #DBEAFE; color: #1E40AF; }
-        .status-partial { background: #FEF3C7; color: #92400E; }
+        .status-incomplete { background: #FEF3C7; color: #92400E; }
+        .status-overdue { background: #FEE2E2; color: #991B1B; }
         .status-unpaid { background: #F3F4F6; color: #6B7280; }
-        .btn-download-pdf { display: inline-flex; align-items: center; gap: 4px; background: #059669; color: white; text-decoration: none; padding: 5px 10px; border-radius: 5px; font-size: 11.8px; font-weight: bold; white-space: nowrap; }
+        .btn-download-pdf { display: inline-flex; align-items: center; gap: 4px; background: #059669; color: white; text-decoration: none; padding: 5px 10px; border-radius: 5px; font-size: 11.5px; font-weight: bold; white-space: nowrap; }
         .footer-wa-box { margin-top: 22px; background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 8px; padding: 14px 16px; text-align: center; font-size: 13.5px; }
         .btn-wa-office { display: inline-block; margin-top: 10px; background: #16A34A; color: white; text-decoration: none; padding: 10px 18px; border-radius: 7px; font-weight: bold; font-size: 14px; }
 
-        /* PAPARAN TELEFON (<= 768px): AKTIFKAN HORIZONTAL SCROLL & STICKY FIRST COLUMN */
+        /* PAPARAN TELEFON (<= 768px): SCROLL MENDATAR & STICKY LAJUR PERTAMA */
         @media (max-width: 768px) {
             body { padding: 10px; }
-            .container { padding: 16px 12px; }
+            .container { width: 100%; padding: 16px 12px; }
             .logo-img { max-width: 100%; }
             h1 { font-size: 20px; }
             .swipe-hint { display: block; }
@@ -106,6 +108,7 @@
                 <strong style="font-size: 15px; color: #1E3A8A;" id="guardianNameDisplay">-</strong>
             </div>
             <div class="banner-actions">
+                <button type="button" id="btnRefreshPortal" class="btn-refresh" onclick="refreshPortalRecords()">🔄 Refresh Rekod</button>
                 <button type="button" class="btn-exit" onclick="resetPortal()">Semak No. Lain</button>
                 <a href="index.html" class="btn-home-solid">← Halaman Utama</a>
             </div>
@@ -114,17 +117,17 @@
         <div id="siblingTabsContainer" class="sibling-tabs"></div>
         <div id="activeStudentInfo" class="student-info-box"></div>
 
-        <div class="swipe-hint">← Leret jadual ke kanan untuk lihat No. Resit &amp; PDF →</div>
+        <div class="swipe-hint">← Leret jadual ke kanan untuk lihat butiran bayaran &amp; PDF →</div>
         <div class="table-wrapper">
             <table>
                 <thead>
                     <tr>
                         <th>Item Bayaran</th>
-                        <th>Kadar (RM)</th>
-                        <th>Status</th>
                         <th>Hari & Tarikh Bayar</th>
-                        <th>No. Resit</th>
-                        <th>Mod Bayaran</th>
+                        <th>Jumlah Pembayaran</th>
+                        <th>Baki Perlu Bayar</th>
+                        <th>Status Pembayaran</th>
+                        <th>Mod Bayar</th>
                         <th>Resit Rasmi</th>
                     </tr>
                 </thead>
@@ -143,6 +146,52 @@
 var FEE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwxKWDGDhJFLzv5bnsg76ZqgDaDJ0yvt0W7jIFr_fNLFZ5Vtrb525xySnrowk8lz2c/exec';
 var OFFICE_WA = { 'Pengkalan': '60195702760', 'Pasir Puteh': '60199272760', 'Online': '60195702760' };
 var siblingsList = [];
+var activeSessionIC = '';
+var activeSessionPhone = '';
+var currentStudentIndex = 0;
+
+var MONTH_INDEX_MAP = {
+    'Dis 2026': { y: 2026, m: 12 },
+    'Jan 2027': { y: 2027, m: 1 },
+    'Feb 2027': { y: 2027, m: 2 },
+    'Mac 2027': { y: 2027, m: 3 },
+    'Apr 2027': { y: 2027, m: 4 },
+    'Mei 2027': { y: 2027, m: 5 },
+    'Jun 2027': { y: 2027, m: 6 },
+    'Jul 2027': { y: 2027, m: 7 },
+    'Ogos 2027': { y: 2027, m: 8 },
+    'Sep 2027': { y: 2027, m: 9 },
+    'Okt 2027': { y: 2027, m: 10 },
+    'Nov 2027': { y: 2027, m: 11 }
+};
+
+function checkIsOverdueMonth(itemKey) {
+    var meta = MONTH_INDEX_MAP[itemKey];
+    if (!meta) return false;
+    var now = new Date();
+    var curY = now.getFullYear();
+    var curM = now.getMonth() + 1;
+    var curD = now.getDate();
+    if (curY > meta.y) return true;
+    if (curY < meta.y) return false;
+    if (curM > meta.m) return true;
+    if (curM < meta.m) return false;
+    return curD > 7;
+}
+
+function formatCleanItemName(item, stu) {
+    if (item.key === 'Cuti_Dis_2026') {
+        var cleanCut = String(item.label || '').replace(/^Baki\s+/i, '').replace(/\s*\(Sudah Bayar[^)]*\)/gi, '').trim();
+        return cleanCut || 'Yuran Program Cuti Dis 2026';
+    }
+    if (item.key === 'Pendaftaran') {
+        return stu.fees.regFee === 0 ? 'Yuran Pendaftaran (Pelajar Lama)' : 'Yuran Pendaftaran';
+    }
+    if (item.key === 'Bahan') {
+        return 'Yuran Bahan (' + stu.fees.subjects.length + ' Subjek)';
+    }
+    return 'Yuran Bulanan - ' + item.key;
+}
 
 function checkParentRecords(e) {
     e.preventDefault();
@@ -150,29 +199,49 @@ function checkParentRecords(e) {
     var phone = document.getElementById('inputGuardianPhone').value.trim();
     if (ic.length < 6 || phone.length < 9) { alert('Sila masukkan No. MyKad/MyKid pelajar dan No. Telefon penjaga yang sah.'); return; }
 
-    var localCacheKey = 'pttd_parent_' + ic + '_' + phone;
-    try {
-        var cachedRaw = sessionStorage.getItem(localCacheKey);
-        if (cachedRaw) {
-            var cachedObj = JSON.parse(cachedRaw);
-            if (Date.now() - cachedObj.savedAt < 180000) { displayParentPortalData(cachedObj.payload, ic); return; }
-        }
-    } catch (errCache) {}
-
     var btn = document.getElementById('btnCheckRecord');
     btn.innerText = 'Sedang Menyemak Rekod...';
     btn.disabled = true;
 
-    fetch(FEE_SCRIPT_URL + '?action=parentCheck&ic=' + encodeURIComponent(ic) + '&phone=' + encodeURIComponent(phone))
-    .then(function(res) { return res.json(); })
-    .then(function(data) {
+    fetchParentPortalData(ic, phone, null, function() {
         btn.innerText = 'Semak Rekod & Resit Yuran';
         btn.disabled = false;
+    });
+}
+
+function refreshPortalRecords() {
+    if (!activeSessionIC || !activeSessionPhone) return;
+    var refreshBtn = document.getElementById('btnRefreshPortal');
+    refreshBtn.innerText = '⏳ Menyegarkan...';
+    refreshBtn.disabled = true;
+
+    var currentChildIC = (siblingsList[currentStudentIndex] && siblingsList[currentStudentIndex].icNumber) || activeSessionIC;
+
+    fetchParentPortalData(activeSessionIC, activeSessionPhone, currentChildIC, function() {
+        refreshBtn.innerText = '🔄 Refresh Rekod';
+        refreshBtn.disabled = false;
+    });
+}
+
+function fetchParentPortalData(ic, phone, preferredChildIC, onDone) {
+    fetch(FEE_SCRIPT_URL + '?action=parentCheck&ic=' + encodeURIComponent(ic) + '&phone=' + encodeURIComponent(phone) + '&refresh=1')
+    .then(function(res) { return res.json(); })
+    .then(function(data) {
+        if (onDone) onDone();
         if (!data.success) { alert('⚠️ ' + (data.message || 'Rekod tidak ditemui.')); return; }
-        try { sessionStorage.setItem(localCacheKey, JSON.stringify({ savedAt: Date.now(), payload: data })); } catch (eSave) {}
-        displayParentPortalData(data, ic);
+
+        activeSessionIC = ic;
+        activeSessionPhone = phone;
+        try {
+            sessionStorage.setItem('pttd_active_session', JSON.stringify({ ic: ic, phone: phone }));
+        } catch (errStore) {}
+
+        displayParentPortalData(data, preferredChildIC || ic);
     })
-    .catch(function(err) { btn.innerText = 'Semak Rekod & Resit Yuran'; btn.disabled = false; alert('Ralat sambungan pelayan: ' + err.message); });
+    .catch(function(err) {
+        if (onDone) onDone();
+        alert('Ralat sambungan pelayan: ' + err.message);
+    });
 }
 
 function displayParentPortalData(data, targetIc) {
@@ -183,9 +252,12 @@ function displayParentPortalData(data, targetIc) {
     tabsContainer.innerHTML = '';
     var initialIndex = 0;
 
+    siblingsList.forEach(function(child, idx) {
+        if (child.icNumber === targetIc) initialIndex = idx;
+    });
+
     if (siblingsList.length > 1) {
         siblingsList.forEach(function(child, idx) {
-            if (child.icNumber === targetIc) initialIndex = idx;
             var tabBtn = document.createElement('button');
             tabBtn.type = 'button';
             tabBtn.className = 'sibling-tab' + (idx === initialIndex ? ' active' : '');
@@ -205,11 +277,67 @@ function displayParentPortalData(data, targetIc) {
 }
 
 function renderStudentLedger(index) {
+    currentStudentIndex = index;
     var stu = siblingsList[index];
     if (!stu) return;
 
-    var balanceBanner = stu.previousBalance > 0
-        ? `<div class="arrears-alert">⚠️ Baki Tertunggak Semasa: RM ${stu.previousBalance.toFixed(2)}</div>`
+    var tbody = document.getElementById('feeTableBody');
+    tbody.innerHTML = '';
+    var actualOverdueTotal = 0;
+
+    stu.billItems.forEach(function(item) {
+        var tr = document.createElement('tr');
+        var itemName = formatCleanItemName(item, stu);
+        var fullRate = Number(item.fullAmount !== undefined ? item.fullAmount : item.amount);
+        var paidAmt = Number(item.paidSoFar !== undefined ? item.paidSoFar : Math.max(0, fullRate - Number(item.amount || 0)));
+        if (item.paid && paidAmt === 0 && fullRate > 0) paidAmt = fullRate;
+        var remainingAmt = Math.max(0, fullRate - paidAmt);
+
+        var isOverdue = (item.isOverdue !== undefined) ? Boolean(item.isOverdue) : checkIsOverdueMonth(item.key);
+        if (remainingAmt > 0 && isOverdue) {
+            actualOverdueTotal += remainingAmt;
+        }
+
+        var dateHtml = '-';
+        var modeHtml = '-';
+        var downloadHtml = '-';
+
+        if (item.receiptInfo && item.receiptInfo.length > 0) {
+            var latest = item.receiptInfo[item.receiptInfo.length - 1];
+            dateHtml = latest.dateStr || '-';
+            modeHtml = latest.paymentMode || '-';
+            if (latest.pdfUrl) {
+                downloadHtml = '<a href="' + latest.pdfUrl + '" target="_blank" rel="noopener noreferrer" class="btn-download-pdf">📄 Muat Turun PDF</a>';
+            }
+        }
+
+        var statusHtml = '';
+        if (item.key === 'Pendaftaran' && stu.fees.regFee === 0) {
+            statusHtml = '<span class="status-pill status-paid">Dikecualikan</span>';
+        } else if (remainingAmt <= 0.001) {
+            statusHtml = '<span class="status-pill status-paid">Selesai</span>';
+        } else if (isOverdue) {
+            statusHtml = '<span class="status-pill status-overdue">Tunggakan</span>';
+        } else if (paidAmt > 0) {
+            statusHtml = '<span class="status-pill status-incomplete">Belum Selesai</span>';
+        } else {
+            statusHtml = '<span class="status-pill status-unpaid">Belum Bayar</span>';
+        }
+
+        tr.innerHTML = `
+            <td><strong>${itemName}</strong></td>
+            <td>${dateHtml}</td>
+            <td>RM ${paidAmt.toFixed(2)}</td>
+            <td><strong>RM ${remainingAmt.toFixed(2)}</strong></td>
+            <td>${statusHtml}</td>
+            <td>${modeHtml}</td>
+            <td>${downloadHtml}</td>
+        `;
+        tbody.appendChild(tr);
+    });
+
+    var balanceBanner = actualOverdueTotal > 0
+        ? `<div class="arrears-alert">⚠️ Baki Tertunggak Semasa: RM ${actualOverdueTotal.toFixed(2)}</div>`
         : `<div class="settled-alert">✅ Tiada baki tertunggak direkodkan setakat ini.</div>`;
 
     document.getElementById('activeStudentInfo').innerHTML = `
@@ -221,59 +349,6 @@ function renderStudentLedger(index) {
         ${balanceBanner}
     `;
 
-    var tbody = document.getElementById('feeTableBody');
-    tbody.innerHTML = '';
-
-    stu.billItems.forEach(function(item) {
-        var tr = document.createElement('tr');
-        var statusHtml = '', dateHtml = '-', receiptHtml = '-', modeHtml = '-', downloadHtml = '-';
-        var displayRate = Number(item.fullAmount !== undefined ? item.fullAmount : item.amount);
-
-        if (item.key === 'Pendaftaran' && stu.fees.regFee === 0) {
-            statusHtml = '<span class="status-pill status-paid">Dikecualikan (Lama)</span>';
-        } else if (item.isAdvanceCredit || (item.paidSoFar > 0 && !item.paid && !item.isOverdue)) {
-            statusHtml = '<span class="status-pill status-credit">Kredit RM ' + Number(item.paidSoFar).toFixed(2) + ' (Baki RM ' + item.amount.toFixed(2) + ')</span>';
-            if (item.receiptInfo && item.receiptInfo.length > 0) {
-                var latCr = item.receiptInfo[item.receiptInfo.length - 1];
-                dateHtml = latCr.dateStr;
-                receiptHtml = '<strong>' + latCr.receiptNo + '</strong>';
-                modeHtml = latCr.paymentMode;
-                if (latCr.pdfUrl) downloadHtml = '<a href="' + latCr.pdfUrl + '" target="_blank" rel="noopener noreferrer" class="btn-download-pdf">📄 Muat Turun PDF</a>';
-            }
-        } else if (item.partialPaid || (item.paidSoFar > 0 && !item.paid)) {
-            statusHtml = '<span class="status-pill status-partial">Berbaki (RM ' + item.amount.toFixed(2) + ')</span>';
-            if (item.receiptInfo && item.receiptInfo.length > 0) {
-                var lat = item.receiptInfo[item.receiptInfo.length - 1];
-                dateHtml = lat.dateStr;
-                receiptHtml = '<strong>' + lat.receiptNo + '</strong>';
-                modeHtml = lat.paymentMode;
-                if (lat.pdfUrl) downloadHtml = '<a href="' + lat.pdfUrl + '" target="_blank" rel="noopener noreferrer" class="btn-download-pdf">📄 Muat Turun PDF</a>';
-            }
-        } else if (item.paid && item.receiptInfo && item.receiptInfo.length > 0) {
-            var latest = item.receiptInfo[item.receiptInfo.length - 1];
-            statusHtml = (latest.balanceAmt > 0)
-                ? '<span class="status-pill status-partial">Berbaki (RM ' + latest.balanceAmt.toFixed(2) + ')</span>'
-                : '<span class="status-pill status-paid">Selesai</span>';
-            dateHtml = latest.dateStr;
-            receiptHtml = '<strong>' + latest.receiptNo + '</strong>';
-            modeHtml = latest.paymentMode;
-            if (latest.pdfUrl) downloadHtml = '<a href="' + latest.pdfUrl + '" target="_blank" rel="noopener noreferrer" class="btn-download-pdf">📄 Muat Turun PDF</a>';
-        } else {
-            statusHtml = '<span class="status-pill status-unpaid">Belum Bayar</span>';
-        }
-
-        tr.innerHTML = `
-            <td><strong>${item.label}</strong></td>
-            <td>RM ${displayRate.toFixed(2)}</td>
-            <td>${statusHtml}</td>
-            <td>${dateHtml}</td>
-            <td>${receiptHtml}</td>
-            <td>${modeHtml}</td>
-            <td>${downloadHtml}</td>
-        `;
-        tbody.appendChild(tr);
-    });
-
     var waPhone = OFFICE_WA[stu.branchSelect] || OFFICE_WA['Pengkalan'];
     var waMsg = "Assalamualaikum / Salam Sejahtera Admin PTTD (" + stu.branchSelect + "),\n\n" +
                 "Saya penjaga kepada *" + stu.studentName.toUpperCase() + "* (" + stu.grade2027 + " - IC: " + stu.icNumber + ") ingin membuat pertanyaan/pembayaran yuran Sesi 2027. Terima kasih.";
@@ -284,11 +359,29 @@ function renderStudentLedger(index) {
 
 function resetPortal() {
     siblingsList = [];
+    activeSessionIC = '';
+    activeSessionPhone = '';
+    currentStudentIndex = 0;
+    try { sessionStorage.removeItem('pttd_active_session'); } catch (e) {}
     document.getElementById('portalResultSection').style.display = 'none';
     document.getElementById('verifySection').style.display = 'block';
     document.getElementById('inputChildIC').value = '';
     document.getElementById('inputGuardianPhone').value = '';
 }
+
+window.addEventListener('DOMContentLoaded', function() {
+    try {
+        var savedRaw = sessionStorage.getItem('pttd_active_session');
+        if (savedRaw) {
+            var saved = JSON.parse(savedRaw);
+            if (saved && saved.ic && saved.phone) {
+                document.getElementById('inputChildIC').value = saved.ic;
+                document.getElementById('inputGuardianPhone').value = saved.phone;
+                fetchParentPortalData(saved.ic, saved.phone, null, null);
+            }
+        }
+    } catch (e) {}
+});
 </script>
 </body>
 </html>
