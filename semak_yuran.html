@@ -3,140 +3,95 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Semakan Yuran Pelajar - Pusat Tuisyen Teraju Didik (PTTD)</title>
+    <title>Semakan Yuran & Resit 2027 - Pusat Tuisyen Teraju Didik (PTTD)</title>
     <style>
         :root { --primary: #1E3A8A; --secondary: #D97706; --success: #059669; --danger: #DC2626; --bg: #F3F4F6; }
         * { box-sizing: border-box; }
         body { margin: 0; padding: 15px; background: var(--bg); font-family: system-ui, -apple-system, sans-serif; color: #1F2937; }
-        .container { max-width: 1240px; width: 98%; margin: 0 auto; background: #FFFFFF; border-radius: 12px; padding: 22px 24px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
-        .top-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-        .btn-home { display: inline-flex; align-items: center; gap: 6px; background: #EFF6FF; color: var(--primary); border: 1px solid #BFDBFE; padding: 8px 14px; border-radius: 7px; font-size: 13px; font-weight: bold; text-decoration: none; }
+        .container { max-width: 860px; margin: 0 auto; background: #FFFFFF; border-radius: 12px; padding: 24px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
         .header-box { text-align: center; border-bottom: 2px solid #E5E7EB; padding-bottom: 16px; margin-bottom: 20px; }
         .logo-img { width: 100%; max-width: 680px; height: auto; border-radius: 10px; margin: 0 auto 14px auto; display: block; object-fit: contain; }
+        @media (max-width: 600px) { .container { padding: 16px 14px; } .logo-img { max-width: 100%; } h1 { font-size: 20px; } }
         h1 { color: var(--primary); margin: 0; font-size: 22px; }
         .subtitle { color: #6B7280; font-size: 13.5px; margin: 4px 0 0 0; }
-        .verify-card { max-width: 460px; margin: 20px auto; background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 10px; padding: 22px; }
-        .verify-card h3 { margin: 0 0 6px 0; color: var(--primary); text-align: center; }
-        .verify-desc { font-size: 13px; color: #4B5563; text-align: center; margin: 0 0 18px 0; line-height: 1.5; }
-        .form-group { display: flex; flex-direction: column; margin-bottom: 14px; }
+        .search-box { background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 10px; padding: 18px; margin-bottom: 20px; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+        .form-group { display: flex; flex-direction: column; }
         label { font-size: 13px; font-weight: 600; margin-bottom: 5px; color: #374151; }
-        input { padding: 11px 12px; border: 1px solid #D1D5DB; border-radius: 6px; font-size: 16px; width: 100%; outline: none; }
-        .btn-check { background: var(--primary); color: white; border: none; padding: 13px 20px; font-size: 15.5px; font-weight: bold; border-radius: 8px; cursor: pointer; width: 100%; margin-top: 6px; }
-        .btn-check:disabled { background: #9CA3AF; cursor: not-allowed; }
-        .privacy-note { margin-top: 14px; font-size: 12px; color: #6B7280; text-align: center; line-height: 1.5; }
-        #portalResultSection { display: none; }
-        .guardian-banner { background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 8px; padding: 12px 15px; margin-bottom: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
-        .banner-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-        .btn-refresh { background: #059669; color: #FFFFFF; border: none; padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
-        .btn-refresh:disabled { background: #6EE7B7; cursor: not-allowed; }
-        .btn-exit { background: #E5E7EB; color: #374151; border: none; padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: bold; cursor: pointer; }
-        .btn-home-solid { background: var(--primary); color: #FFFFFF; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: bold; display: inline-flex; align-items: center; }
-        .sibling-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-        .sibling-tab { padding: 9px 15px; border-radius: 7px; border: 2px solid #CBD5E1; background: #F8FAFC; font-weight: bold; font-size: 13.5px; color: #334155; cursor: pointer; }
-        .sibling-tab.active { border-color: var(--primary); background: var(--primary); color: white; }
-        .student-info-box { background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 10px; padding: 16px; margin-bottom: 18px; font-size: 13.5px; line-height: 1.7; }
-        .arrears-alert { background: #FEF2F2; border: 1px solid #FCA5A5; color: #991B1B; padding: 10px 14px; border-radius: 7px; margin-top: 10px; font-weight: bold; font-size: 13.5px; }
-        .settled-alert { background: #ECFDF5; border: 1px solid #6EE7B7; color: #065F46; padding: 10px 14px; border-radius: 7px; margin-top: 10px; font-weight: bold; font-size: 13.5px; }
-
-        /* PAPARAN LAPTOP: FIT PENUH 1 SKRIN TANPA SCROLL */
-        .swipe-hint { display: none; font-size: 11.5px; color: #6B7280; text-align: right; margin-bottom: 6px; }
-        .table-wrapper { width: 100%; border: 1px solid #E5E7EB; border-radius: 8px; }
-        table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-        th, td { white-space: nowrap; vertical-align: middle; padding: 10px 10px; text-align: left; }
-        th { background: #1E3A8A; color: white; font-weight: 600; font-size: 12.2px; }
-        td { border-bottom: 1px solid #E5E7EB; }
+        input { padding: 11px 12px; border: 1px solid #D1D5DB; border-radius: 6px; font-size: 15px; outline: none; background: #FFFFFF; }
+        .btn-search { background: var(--primary); color: white; border: none; padding: 12px 20px; font-size: 15px; font-weight: bold; border-radius: 8px; cursor: pointer; width: 100%; margin-top: 14px; }
+        .btn-search:disabled { background: #9CA3AF; cursor: not-allowed; }
+        .result-section { display: none; }
+        .children-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+        .child-tab { padding: 9px 14px; border-radius: 7px; border: 1.5px solid #CBD5E1; background: #F8FAFC; font-weight: bold; font-size: 13.5px; cursor: pointer; color: #374151; }
+        .child-tab.active { background: var(--primary); color: white; border-color: var(--primary); }
+        .student-card { background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 8px; padding: 14px 16px; margin-bottom: 16px; font-size: 13.5px; line-height: 1.65; }
+        .arrears-alert { background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B; padding: 10px 14px; border-radius: 7px; font-weight: bold; font-size: 14px; margin-top: 10px; }
+        .settled-alert { background: #ECFDF5; border: 1px solid #A7F3D0; color: #065F46; padding: 10px 14px; border-radius: 7px; font-weight: bold; font-size: 14px; margin-top: 10px; }
+        .table-wrap { width: 100%; overflow-x: auto; border: 1px solid #E5E7EB; border-radius: 8px; }
+        table { width: 100%; border-collapse: collapse; min-width: 680px; font-size: 13px; }
+        th { background: #1E3A8A; color: white; padding: 10px 12px; text-align: left; }
+        td { padding: 10px 12px; border-bottom: 1px solid #E5E7EB; vertical-align: middle; }
         tr:nth-child(even) td { background: #F9FAFB; }
-        tr:nth-child(odd) td { background: #FFFFFF; }
-        .status-pill { display: inline-block; padding: 3.5px 10px; border-radius: 999px; font-size: 11.5px; font-weight: bold; white-space: nowrap; }
+        .status-pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: bold; }
         .status-paid { background: #D1FAE5; color: #065F46; }
-        .status-incomplete { background: #FEF3C7; color: #92400E; }
+        .status-unpaid { background: #FEF3C7; color: #92400E; }
+        .status-incomplete { background: #EFF6FF; color: #1E3A8A; }
         .status-overdue { background: #FEE2E2; color: #991B1B; }
-        .status-unpaid { background: #F3F4F6; color: #6B7280; }
-        .btn-download-pdf { display: inline-flex; align-items: center; gap: 4px; background: #059669; color: white; text-decoration: none; padding: 5px 10px; border-radius: 5px; font-size: 11.5px; font-weight: bold; white-space: nowrap; }
-        .footer-wa-box { margin-top: 22px; background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 8px; padding: 14px 16px; text-align: center; font-size: 13.5px; }
-        .btn-wa-office { display: inline-block; margin-top: 10px; background: #16A34A; color: white; text-decoration: none; padding: 10px 18px; border-radius: 7px; font-weight: bold; font-size: 14px; }
-
-        /* PAPARAN TELEFON (<= 768px): SCROLL MENDATAR & STICKY LAJUR PERTAMA */
-        @media (max-width: 768px) {
-            body { padding: 10px; }
-            .container { width: 100%; padding: 16px 12px; }
-            .logo-img { max-width: 100%; }
-            h1 { font-size: 20px; }
-            .swipe-hint { display: block; }
-            .table-wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-            th, td { padding: 9px 10px; font-size: 12.5px; }
-            th:first-child, td:first-child {
-                position: sticky;
-                left: 0;
-                z-index: 2;
-                box-shadow: 2px 0 6px rgba(0,0,0,0.06);
-            }
-            th:first-child { background: #1E3A8A; }
-        }
+        .btn-download-pdf { display: inline-block; background: #1E3A8A; color: white; text-decoration: none; padding: 5px 10px; border-radius: 5px; font-size: 12px; font-weight: bold; white-space: nowrap; }
+        .footer-note { margin-top: 16px; font-size: 12.5px; color: #6B7280; line-height: 1.6; }
+        .btn-wa-office { display: inline-block; margin-top: 10px; background: #16A34A; color: white; text-decoration: none; padding: 10px 16px; border-radius: 7px; font-weight: bold; font-size: 13.5px; }
     </style>
 </head>
 <body>
 <div class="container">
-    <div class="top-nav"><a href="index.html" class="btn-home">← Halaman Utama</a></div>
     <div class="header-box">
         <img src="https://lh3.googleusercontent.com/d/1WlMIwoIseQSpgEN7-CjLmnIOInagk1o2" class="logo-img" alt="Logo PTTD">
-        <h1>Portal Semakan Yuran PTTD 2027</h1>
-        <p class="subtitle">Pusat Tuisyen Teraju Didik (Cawangan Pengkalan & Pasir Puteh)</p>
+        <h1>Semakan Yuran &amp; Resit Rasmi Sesi 2027</h1>
+        <p class="subtitle">Pusat Tuisyen Teraju Didik — Cawangan Pengkalan, Pasir Puteh &amp; Kelas Online</p>
     </div>
 
-    <div id="verifySection" class="verify-card">
-        <h3>🔒 Semakan Rekod Yuran Pelajar</h3>
-        <p class="verify-desc">Sila masukkan <strong>No. MyKad / MyKid anak</strong> dan <strong>No. Telefon Ibu/Bapa</strong> yang didaftarkan bagi tujuan pengesahan privasi.</p>
-        <form onsubmit="checkParentRecords(event)">
-            <div class="form-group">
-                <label for="inputChildIC">No. MyKad / MyKid Pelajar (12 Digit) *</label>
-                <input type="text" id="inputChildIC" inputmode="numeric" maxlength="12" placeholder="Contoh: 140512085431" oninput="this.value = this.value.replace(/[^0-9]/g, '')" required>
+    <div class="search-box">
+        <form id="checkForm" onsubmit="handleParentCheck(event)">
+            <div class="grid">
+                <div class="form-group">
+                    <label for="icInput">No. MyKad / MyKid Pelajar *</label>
+                    <input type="text" id="icInput" inputmode="numeric" placeholder="Contoh: 150612085521" required>
+                </div>
+                <div class="form-group">
+                    <label for="phoneInput">No. Telefon Bapa / Ibu / Pelajar Berdaftar *</label>
+                    <input type="tel" id="phoneInput" inputmode="tel" placeholder="Contoh: 0195702760" required>
+                </div>
             </div>
-            <div class="form-group">
-                <label for="inputGuardianPhone">No. Telefon Ibu / Bapa Berdaftar *</label>
-                <input type="tel" id="inputGuardianPhone" inputmode="numeric" maxlength="12" placeholder="Contoh: 0123456789" oninput="this.value = this.value.replace(/[^0-9]/g, '')" required>
-            </div>
-            <button type="submit" id="btnCheckRecord" class="btn-check">Semak Rekod & Resit Yuran</button>
+            <button type="submit" id="btnCheck" class="btn-search">🔍 Semak Status Yuran &amp; Resit</button>
         </form>
-        <div class="privacy-note">🛡️ Maklumat yuran dan resit rasmi hanya boleh diakses menggunakan gabungan No. MyKad/MyKid pelajar dan nombor telefon penjaga yang sah.</div>
     </div>
 
-    <div id="portalResultSection">
-        <div class="guardian-banner">
-            <div>
-                <span style="font-size: 12.5px; color: #4B5563;">Selamat Datang,</span><br>
-                <strong style="font-size: 15px; color: #1E3A8A;" id="guardianNameDisplay">-</strong>
-            </div>
-            <div class="banner-actions">
-                <button type="button" id="btnRefreshPortal" class="btn-refresh" onclick="refreshPortalRecords()">🔄 Refresh Rekod</button>
-                <button type="button" class="btn-exit" onclick="resetPortal()">Semak No. Lain</button>
-                <a href="index.html" class="btn-home-solid">← Halaman Utama</a>
-            </div>
-        </div>
+    <div id="resultSection" class="result-section">
+        <div id="childrenTabs" class="children-tabs"></div>
+        <div id="activeStudentInfo" class="student-card"></div>
 
-        <div id="siblingTabsContainer" class="sibling-tabs"></div>
-        <div id="activeStudentInfo" class="student-info-box"></div>
-
-        <div class="swipe-hint">← Leret jadual ke kanan untuk lihat butiran bayaran &amp; PDF →</div>
-        <div class="table-wrapper">
+        <div class="table-wrap">
             <table>
                 <thead>
                     <tr>
-                        <th>Item Bayaran</th>
-                        <th>Hari & Tarikh Bayar</th>
-                        <th>Jumlah Pembayaran</th>
-                        <th>Baki Perlu Bayar</th>
-                        <th>Status Pembayaran</th>
-                        <th>Mod Bayar</th>
-                        <th>Resit Rasmi</th>
+                        <th>Item Yuran</th>
+                        <th>Tarikh Bayaran</th>
+                        <th>Jumlah Dibayar</th>
+                        <th>Baki Item</th>
+                        <th>Status</th>
+                        <th>Mod</th>
+                        <th>Resit PDF</th>
                     </tr>
                 </thead>
                 <tbody id="feeTableBody"></tbody>
             </table>
         </div>
 
-        <div class="footer-wa-box">
-            <div>Ada pertanyaan mengenai yuran, baki tertunggak, atau ingin menghantar bukti bayaran?</div>
+        <div class="footer-note">
+            • Bayaran yuran bulanan hendaklah dijelaskan pada atau sebelum <strong>7hb setiap bulan</strong>.<br>
+            • Sekiranya terdapat sebarang perbezaan rekod atau ingin membuat pembayaran, sila hubungi pejabat cawangan melalui WhatsApp di bawah:<br>
             <a id="officeWaLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-wa-office">💬 Hubungi WhatsApp Pejabat PTTD</a>
         </div>
     </div>
@@ -144,13 +99,14 @@
 
 <script>
 var FEE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwxKWDGDhJFLzv5bnsg76ZqgDaDJ0yvt0W7jIFr_fNLFZ5Vtrb525xySnrowk8lz2c/exec';
-var OFFICE_WA = { 'Pengkalan': '60195702760', 'Pasir Puteh': '60199272760', 'Online': '60195702760' };
-var siblingsList = [];
-var activeSessionIC = '';
-var activeSessionPhone = '';
-var currentStudentIndex = 0;
 
-var MONTH_INDEX_MAP = {
+var OFFICE_WA = {
+    'Pengkalan': '60195702760',
+    'Pasir Puteh': '60199272760',
+    'Online': '60195702760'
+};
+
+var MONTH_DEADLINES = {
     'Dis 2026': { y: 2026, m: 12 },
     'Jan 2027': { y: 2027, m: 1 },
     'Feb 2027': { y: 2027, m: 2 },
@@ -165,13 +121,14 @@ var MONTH_INDEX_MAP = {
     'Nov 2027': { y: 2027, m: 11 }
 };
 
-function checkIsOverdueMonth(itemKey) {
-    var meta = MONTH_INDEX_MAP[itemKey];
+var siblingsList = [];
+var currentStudentIndex = 0;
+
+function checkIsOverdueMonth(key) {
+    var meta = MONTH_DEADLINES[key];
     if (!meta) return false;
     var now = new Date();
-    var curY = now.getFullYear();
-    var curM = now.getMonth() + 1;
-    var curD = now.getDate();
+    var curY = now.getFullYear(), curM = now.getMonth() + 1, curD = now.getDate();
     if (curY > meta.y) return true;
     if (curY < meta.y) return false;
     if (curM > meta.m) return true;
@@ -180,100 +137,75 @@ function checkIsOverdueMonth(itemKey) {
 }
 
 function formatCleanItemName(item, stu) {
-    if (item.key === 'Cuti_Dis_2026') {
-        var cleanCut = String(item.label || '').replace(/^Baki\s+/i, '').replace(/\s*\(Sudah Bayar[^)]*\)/gi, '').trim();
-        return cleanCut || 'Yuran Program Cuti Dis 2026';
-    }
-    if (item.key === 'Pendaftaran') {
-        return stu.fees.regFee === 0 ? 'Yuran Pendaftaran (Pelajar Lama)' : 'Yuran Pendaftaran';
-    }
-    if (item.key === 'Bahan') {
-        return 'Yuran Bahan (' + stu.fees.subjects.length + ' Subjek)';
-    }
-    return 'Yuran Bulanan - ' + item.key;
+    var raw = String(item.label || item.key || '');
+    return raw
+        .replace(/^⚠️\s*TUNGGAKAN(?:\s*Baki)?\s*/i, '')
+        .replace(/^Baki\s+/i, '')
+        .replace(/\s*\(Sudah Bayar RM\s*[0-9.]+\s*\|\s*Tamat\s*[0-9/]+\)/i, '')
+        .replace(/\s*\(Sudah Bayar RM\s*[0-9.]+\)/i, '')
+        .replace(/\s*\(Kredit Pendahuluan RM\s*[0-9.]+\)/i, '')
+        .replace(/\s*\(Had Bayar:\s*[0-9/]+\)/i, '')
+        .trim() || item.key;
 }
 
-function checkParentRecords(e) {
+function handleParentCheck(e) {
     e.preventDefault();
-    var ic = document.getElementById('inputChildIC').value.trim();
-    var phone = document.getElementById('inputGuardianPhone').value.trim();
-    if (ic.length < 6 || phone.length < 9) { alert('Sila masukkan No. MyKad/MyKid pelajar dan No. Telefon penjaga yang sah.'); return; }
+    var ic = document.getElementById('icInput').value.replace(/[^0-9]/g, '').trim();
+    var phone = document.getElementById('phoneInput').value.replace(/[^0-9]/g, '').trim();
+    if (!ic || !phone) {
+        alert('Sila masukkan No. MyKad/MyKid dan No. Telefon yang sah.');
+        return;
+    }
 
-    var btn = document.getElementById('btnCheckRecord');
+    var btn = document.getElementById('btnCheck');
     btn.innerText = 'Sedang Menyemak Rekod...';
     btn.disabled = true;
 
-    fetchParentPortalData(ic, phone, null, function() {
-        btn.innerText = 'Semak Rekod & Resit Yuran';
-        btn.disabled = false;
-    });
-}
-
-function refreshPortalRecords() {
-    if (!activeSessionIC || !activeSessionPhone) return;
-    var refreshBtn = document.getElementById('btnRefreshPortal');
-    refreshBtn.innerText = '⏳ Menyegarkan...';
-    refreshBtn.disabled = true;
-
-    var currentChildIC = (siblingsList[currentStudentIndex] && siblingsList[currentStudentIndex].icNumber) || activeSessionIC;
-
-    fetchParentPortalData(activeSessionIC, activeSessionPhone, currentChildIC, function() {
-        refreshBtn.innerText = '🔄 Refresh Rekod';
-        refreshBtn.disabled = false;
-    });
-}
-
-function fetchParentPortalData(ic, phone, preferredChildIC, onDone) {
-    fetch(FEE_SCRIPT_URL + '?action=parentCheck&ic=' + encodeURIComponent(ic) + '&phone=' + encodeURIComponent(phone) + '&refresh=1')
+    fetch(FEE_SCRIPT_URL + '?action=parentCheck&ic=' + encodeURIComponent(ic) + '&phone=' + encodeURIComponent(phone))
     .then(function(res) { return res.json(); })
     .then(function(data) {
-        if (onDone) onDone();
-        if (!data.success) { alert('⚠️ ' + (data.message || 'Rekod tidak ditemui.')); return; }
+        btn.innerText = '🔍 Semak Status Yuran & Resit';
+        btn.disabled = false;
+        if (!data.success) {
+            document.getElementById('resultSection').style.display = 'none';
+            alert('❌ ' + (data.message || 'Rekod tidak ditemui.'));
+            return;
+        }
 
-        activeSessionIC = ic;
-        activeSessionPhone = phone;
-        try {
-            sessionStorage.setItem('pttd_active_session', JSON.stringify({ ic: ic, phone: phone }));
-        } catch (errStore) {}
+        siblingsList = data.children || [];
+        if (siblingsList.length === 0) {
+            document.getElementById('resultSection').style.display = 'none';
+            alert('Tiada rekod pelajar ditemui untuk maklumat tersebut.');
+            return;
+        }
 
-        displayParentPortalData(data, preferredChildIC || ic);
+        renderChildrenTabs(siblingsList);
+        var matchIdx = siblingsList.findIndex(function(s) { return s.icNumber === ic; });
+        renderStudentLedger(matchIdx >= 0 ? matchIdx : 0);
+        document.getElementById('resultSection').style.display = 'block';
     })
     .catch(function(err) {
-        if (onDone) onDone();
-        alert('Ralat sambungan pelayan: ' + err.message);
+        btn.innerText = '🔍 Semak Status Yuran & Resit';
+        btn.disabled = false;
+        alert('Ralat rangkaian: ' + err.message);
     });
 }
 
-function displayParentPortalData(data, targetIc) {
-    siblingsList = data.children || [];
-    document.getElementById('guardianNameDisplay').innerText = (data.guardianName || 'PENJAGA').toUpperCase();
-
-    var tabsContainer = document.getElementById('siblingTabsContainer');
-    tabsContainer.innerHTML = '';
-    var initialIndex = 0;
-
-    siblingsList.forEach(function(child, idx) {
-        if (child.icNumber === targetIc) initialIndex = idx;
-    });
-
-    if (siblingsList.length > 1) {
-        siblingsList.forEach(function(child, idx) {
-            var tabBtn = document.createElement('button');
-            tabBtn.type = 'button';
-            tabBtn.className = 'sibling-tab' + (idx === initialIndex ? ' active' : '');
-            tabBtn.innerText = '👧👦 ' + child.studentName.toUpperCase();
-            tabBtn.onclick = function() {
-                document.querySelectorAll('.sibling-tab').forEach(function(t) { t.classList.remove('active'); });
-                tabBtn.classList.add('active');
-                renderStudentLedger(idx);
-            };
-            tabsContainer.appendChild(tabBtn);
-        });
+function renderChildrenTabs(list) {
+    var tabsEl = document.getElementById('childrenTabs');
+    if (list.length <= 1) {
+        tabsEl.innerHTML = '';
+        return;
     }
+    tabsEl.innerHTML = list.map(function(stu, idx) {
+        return `<button type="button" class="child-tab ${idx === currentStudentIndex ? 'active' : ''}" onclick="selectChildTab(${idx})">${stu.studentName.toUpperCase()} (${stu.grade2027})</button>`;
+    }).join('');
+}
 
-    document.getElementById('verifySection').style.display = 'none';
-    document.getElementById('portalResultSection').style.display = 'block';
-    renderStudentLedger(initialIndex);
+function selectChildTab(idx) {
+    currentStudentIndex = idx;
+    renderChildrenTabs(siblingsList);
+    renderStudentLedger(idx);
 }
 
 function renderStudentLedger(index) {
@@ -285,7 +217,7 @@ function renderStudentLedger(index) {
     tbody.innerHTML = '';
     var actualOverdueTotal = 0;
 
-    stu.billItems.forEach(function(item) {
+    (stu.billItems || []).forEach(function(item) {
         var tr = document.createElement('tr');
         var itemName = formatCleanItemName(item, stu);
         var fullRate = Number(item.fullAmount !== undefined ? item.fullAmount : item.amount);
@@ -312,7 +244,7 @@ function renderStudentLedger(index) {
         }
 
         var statusHtml = '';
-        if (item.key === 'Pendaftaran' && stu.fees.regFee === 0) {
+        if (item.key === 'Pendaftaran' && stu.fees && stu.fees.regFee === 0) {
             statusHtml = '<span class="status-pill status-paid">Dikecualikan</span>';
         } else if (remainingAmt <= 0.001) {
             statusHtml = '<span class="status-pill status-paid">Selesai</span>';
@@ -324,8 +256,12 @@ function renderStudentLedger(index) {
             statusHtml = '<span class="status-pill status-unpaid">Belum Bayar</span>';
         }
 
+        var remarkBadge = item.remark
+            ? '<br><span style="font-size:11.5px; color:#92400E; font-weight:normal; white-space:normal;">📝 ' + item.remark + '</span>'
+            : '';
+
         tr.innerHTML = `
-            <td><strong>${itemName}</strong></td>
+            <td><strong>${itemName}</strong>${remarkBadge}</td>
             <td>${dateHtml}</td>
             <td>RM ${paidAmt.toFixed(2)}</td>
             <td><strong>RM ${remainingAmt.toFixed(2)}</strong></td>
@@ -340,12 +276,15 @@ function renderStudentLedger(index) {
         ? `<div class="arrears-alert">⚠️ Baki Tertunggak Semasa: RM ${actualOverdueTotal.toFixed(2)}</div>`
         : `<div class="settled-alert">✅ Tiada baki tertunggak direkodkan setakat ini.</div>`;
 
+    var subjCount = (stu.fees && stu.fees.subjects) ? stu.fees.subjects.length : 0;
+    var monthlyVal = (stu.fees && stu.fees.monthlyFee !== undefined) ? Number(stu.fees.monthlyFee) : 0;
+
     document.getElementById('activeStudentInfo').innerHTML = `
         <div style="font-size: 16px; font-weight: bold; color: #1E3A8A; margin-bottom: 4px;">👤 ${stu.studentName.toUpperCase()}</div>
         <div>• <strong>No. MyKad / MyKid:</strong> ${stu.icNumber} | <strong>Status:</strong> ${stu.studentStatus}</div>
         <div>• <strong>Cawangan:</strong> ${stu.branchSelect} | <strong>Tahun / Tingkatan:</strong> ${stu.grade2027} (${stu.classFormat})</div>
-        <div>• <strong>Subjek Aktif (${stu.fees.subjects.length}):</strong> ${stu.selectedSubjects}</div>
-        <div>• <strong>Kadar Yuran Bulanan:</strong> RM ${stu.fees.monthlyFee.toFixed(2)} / bulan</div>
+        <div>• <strong>Subjek Aktif (${subjCount}):</strong> ${stu.selectedSubjects}</div>
+        <div>• <strong>Kadar Yuran Bulanan:</strong> RM ${monthlyVal.toFixed(2)} / bulan</div>
         ${balanceBanner}
     `;
 
@@ -356,32 +295,6 @@ function renderStudentLedger(index) {
     waBtn.href = "https://wa.me/" + waPhone + "?text=" + encodeURIComponent(waMsg);
     waBtn.innerText = "💬 Hubungi WhatsApp Pejabat PTTD (" + stu.branchSelect + ")";
 }
-
-function resetPortal() {
-    siblingsList = [];
-    activeSessionIC = '';
-    activeSessionPhone = '';
-    currentStudentIndex = 0;
-    try { sessionStorage.removeItem('pttd_active_session'); } catch (e) {}
-    document.getElementById('portalResultSection').style.display = 'none';
-    document.getElementById('verifySection').style.display = 'block';
-    document.getElementById('inputChildIC').value = '';
-    document.getElementById('inputGuardianPhone').value = '';
-}
-
-window.addEventListener('DOMContentLoaded', function() {
-    try {
-        var savedRaw = sessionStorage.getItem('pttd_active_session');
-        if (savedRaw) {
-            var saved = JSON.parse(savedRaw);
-            if (saved && saved.ic && saved.phone) {
-                document.getElementById('inputChildIC').value = saved.ic;
-                document.getElementById('inputGuardianPhone').value = saved.phone;
-                fetchParentPortalData(saved.ic, saved.phone, null, null);
-            }
-        }
-    } catch (e) {}
-});
 </script>
 </body>
 </html>
